@@ -1,10 +1,23 @@
+import hmac
 import json
 import os
 import sqlite3
 from datetime import datetime
-from flask import Flask, Response, jsonify, request
+from flask import (
+    Flask,
+    Response,
+    jsonify,
+    redirect,
+    render_template_string,
+    request,
+    session,
+    url_for,
+)
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "toybox-change-this-secret-key")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_NAME = os.path.join(BASE_DIR, "toystore.db")
 
@@ -83,9 +96,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
       flex: 1; min-width: 180px; max-width: 420px; padding: 0.6rem 1rem;
       border: 1px solid #cbd5e1; border-radius: 999px; outline: none;
     }
-    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
-    .orders-link { color: #475569; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
-    .orders-link:hover { color: #ff5722; }
     .cart-btn {
       background: #1e293b; color: #fff; border: none; padding: 0.65rem 1.2rem;
       border-radius: 999px; font-weight: 600; cursor: pointer;
@@ -162,10 +172,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <header class="navbar">
     <div class="logo">🧸 ToyBox</div>
     <input type="text" id="searchInput" placeholder="Search cars, STEM, plush..." />
-    <div class="nav-actions">
-      <a href="/api/orders" target="_blank" class="orders-link">Orders JSON</a>
-      <button class="cart-btn" id="openCartBtn">Cart (<span id="cartCount">0</span>)</button>
-    </div>
+    <button class="cart-btn" id="openCartBtn">Cart (<span id="cartCount">0</span>)</button>
   </header>
 
   <section class="hero">
@@ -356,6 +363,97 @@ HTML_PAGE = r"""<!DOCTYPE html>
 </html>
 """
 
+ADMIN_LOGIN_HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToyBox Admin Login</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .box { background: #1e293b; padding: 2rem; border-radius: 14px; width: 90%; max-width: 360px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    h1 { font-size: 1.4rem; margin-bottom: 1rem; }
+    input { width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; margin-bottom: 1rem; box-sizing: border-box; }
+    button { width: 100%; padding: 0.75rem; border: none; border-radius: 8px; background: #ff5722; color: #fff; font-weight: 700; cursor: pointer; }
+    .err { color: #f87171; margin-bottom: 0.8rem; font-size: 0.9rem; }
+    a { color: #94a3b8; display: block; text-align: center; margin-top: 1rem; font-size: 0.85rem; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🔒 ToyBox Admin</h1>
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+    <form method="POST" action="/admin/login">
+      <input type="password" name="password" placeholder="Enter Admin Password" required autofocus />
+      <button type="submit">Log In</button>
+    </form>
+    <a href="/">← Back to Store</a>
+  </div>
+</body>
+</html>
+"""
+
+ADMIN_DASHBOARD_HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToyBox Admin — Orders</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 1.5rem 5%; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    .btn { background: #1e293b; color: #fff; padding: 0.55rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
+    .btn-red { background: #dc2626; }
+    .order-card { background: #fff; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+    .items { background: #f8fafc; padding: 0.7rem; border-radius: 8px; margin: 0.6rem 0; font-size: 0.92rem; }
+    select { padding: 0.4rem 0.6rem; border-radius: 6px; border: 1px solid #cbd5e1; }
+    .save-btn { background: #16a34a; color: #fff; border: none; padding: 0.45rem 0.85rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>📦 ToyBox Orders ({{ orders|length }})</h1>
+    <div style="display:flex; gap:0.6rem;">
+      <a href="/" class="btn">View Store</a>
+      <a href="/admin/logout" class="btn btn-red">Logout</a>
+    </div>
+  </div>
+
+  {% if not orders %}
+    <p>No orders placed yet.</p>
+  {% endif %}
+
+  {% for o in orders %}
+    <div class="order-card">
+      <div class="row">
+        <strong>{{ o.order_code }}</strong>
+        <span>{{ o.created_at }} • <strong>₹{{ o.total_amount }} ({{ o.payment_method }})</strong></span>
+      </div>
+      <div>
+        <strong>{{ o.customer_name }}</strong> — 📞 {{ o.phone }}<br />
+        📍 {{ o.address }} (PIN: {{ o.pincode }})
+      </div>
+      <div class="items">
+        {% for item in o.items %}
+          <div>• {{ item.name }} × {{ item.qty }} (₹{{ item.price * item.qty }})</div>
+        {% endfor %}
+      </div>
+      <form method="POST" action="/admin/status/{{ o.id }}" style="display:flex; align-items:center; gap:0.5rem;">
+        <label>Status:</label>
+        <select name="status">
+          {% for st in ['Confirmed', 'Shipped', 'Delivered', 'Cancelled'] %}
+            <option value="{{ st }}" {% if o.status == st %}selected{% endif %}>{{ st }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="save-btn">Update</button>
+      </form>
+    </div>
+  {% endfor %}
+</body>
+</html>
+"""
+
 
 @app.route("/")
 def home():
@@ -442,9 +540,55 @@ def create_order():
 
 @app.route("/api/orders", methods=["GET"])
 def list_orders():
+    if not session.get("is_admin"):
+        return jsonify({"error": "Unauthorized"}), 401
     with get_db() as conn:
         rows = conn.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()
     return jsonify([dict(row) for row in rows])
+
+
+@app.route("/admin")
+def admin_panel():
+    if not session.get("is_admin"):
+        return render_template_string(ADMIN_LOGIN_HTML, error=None)
+
+    with get_db() as conn:
+        rows = conn.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()
+
+    orders = []
+    for r in rows:
+        order = dict(r)
+        order["items"] = json.loads(order["items_json"])
+        orders.append(order)
+
+    return render_template_string(ADMIN_DASHBOARD_HTML, orders=orders)
+
+
+@app.route("/admin/login", methods=["POST"])
+def admin_login():
+    password = request.form.get("password", "")
+    if hmac.compare_digest(password, ADMIN_PASSWORD):
+        session["is_admin"] = True
+        return redirect(url_for("admin_panel"))
+    return render_template_string(ADMIN_LOGIN_HTML, error="Wrong password. Try again."), 401
+
+
+@app.route("/admin/status/<int:order_id>", methods=["POST"])
+def update_order_status(order_id):
+    if not session.get("is_admin"):
+        return redirect(url_for("admin_panel"))
+    new_status = request.form.get("status", "Confirmed")
+    if new_status in {"Confirmed", "Shipped", "Delivered", "Cancelled"}:
+        with get_db() as conn:
+            conn.execute("UPDATE orders SET status = ? WHERE id = ?", (new_status, order_id))
+            conn.commit()
+    return redirect(url_for("admin_panel"))
+
+
+@app.route("/admin/logout")
+def admin_logout():
+    session.clear()
+    return redirect(url_for("admin_panel"))
 
 
 if __name__ == "__main__":
