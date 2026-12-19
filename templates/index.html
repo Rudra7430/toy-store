@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToyBox Store — Fun & Safe Toys</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🧸 ToyBox</div>
+    <input type="text" id="searchInput" placeholder="Search cars, STEM, plush..." />
+    <div class="nav-actions">
+      <a href="/api/orders" target="_blank" class="orders-link">Orders JSON</a>
+      <button class="cart-btn" id="openCartBtn">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Discover Toys Kids Love</h1>
+    <p>BIS-certified educational toys, collectibles &amp; RC racers delivered across India.</p>
+    <div class="filters">
+      <button class="filter-btn active" data-age="all">All Ages</button>
+      <button class="filter-btn" data-age="0-3">0–3 Years</button>
+      <button class="filter-btn" data-age="4-7">4–7 Years</button>
+      <button class="filter-btn" data-age="8+">8+ Years</button>
+    </div>
+  </section>
+
+  <main>
+    <div id="productGrid" class="product-grid"></div>
+  </main>
+
+  <div id="cartOverlay" class="overlay hidden">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>Your Cart</h2>
+        <button id="closeCartBtn" class="icon-btn">&times;</button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <strong>Total: ₹<span id="cartTotal">0</span></strong>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <h3>Delivery Details</h3>
+        <input type="text" id="customerName" placeholder="Full Name" required />
+        <input type="tel" id="phone" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" required />
+        <textarea id="address" rows="2" placeholder="Full Street Address & City" required></textarea>
+        <input type="text" id="pincode" placeholder="6-digit PIN Code" pattern="[0-9]{6}" required />
+
+        <select id="paymentMethod" required>
+          <option value="COD">Cash on Delivery (COD)</option>
+          <option value="UPI">UPI / Online Payment</option>
+        </select>
+
+        <button type="submit" class="place-order-btn">Place Order</button>
+      </form>
+
+      <div id="orderMessage" class="order-message hidden"></div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
