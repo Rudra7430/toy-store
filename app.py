@@ -435,7 +435,7 @@ ADMIN_DASHBOARD_HTML = """<!DOCTYPE html>
         📍 {{ o.address }} (PIN: {{ o.pincode }})
       </div>
       <div class="items">
-        {% for item in o.items %}
+        {% for item in o['items'] %}
           <div>• {{ item.name }} × {{ item.qty }} (₹{{ item.price * item.qty }})</div>
         {% endfor %}
       </div>
