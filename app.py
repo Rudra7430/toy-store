@@ -15,8 +15,8 @@ from flask import (
 )
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "toybox-change-this-secret-key")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
+app.secret_key = os.environ.get("SECRET_KEY", "d38d4c712d3f106c9675311553ef72ff")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Rudra@7430")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_NAME = os.path.join(BASE_DIR, "toystore.db")
