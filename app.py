@@ -47,13 +47,6 @@ USE_POSTGRES = bool(DATABASE_URL)
 VALID_STATUSES = ("Confirmed", "Packed", "Shipped", "Delivered", "Cancelled")
 
 
-def normalize_phone_digits(phone):
-    digits = "".join(ch for ch in str(phone or "") if ch.isdigit())
-    if len(digits) == 12 and digits.startswith("91"):
-        return digits[2:]
-    return digits
-
-
 def format_indian_phone(phone):
     raw = str(phone or "").strip()
     digits = "".join(ch for ch in raw if ch.isdigit())
@@ -280,7 +273,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
     .logo { font-size: 1.4rem; font-weight: 800; color: #ff5722; }
     #searchInput {
-      flex: 1; min-width: 170px; max-width: 360px; padding: 0.6rem 1rem;
+      flex: 1; min-width: 170px; max-width: 400px; padding: 0.6rem 1rem;
       border: 1px solid #cbd5e1; border-radius: 999px; outline: none;
     }
     .nav-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
@@ -360,9 +353,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
       background: #f8fafc; cursor: pointer; font-weight: 700;
     }
     .cart-summary { font-size: 1.2rem; text-align: right; }
-    .checkout-form, .auth-form, .track-form { display: flex; flex-direction: column; gap: 0.7rem; }
+    .checkout-form, .auth-form { display: flex; flex-direction: column; gap: 0.7rem; }
     .checkout-form input, .checkout-form textarea, .checkout-form select,
-    .auth-form input, .track-form input {
+    .auth-form input {
       padding: 0.68rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;
     }
     .place-order-btn {
@@ -454,7 +447,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div class="logo">🧸 ToyBox</div>
     <input type="text" id="searchInput" placeholder="Search cars, STEM, plush..." />
     <div class="nav-actions">
-      <button class="nav-btn" id="openTrackBtn">🚚 Track Order</button>
       <span id="navUserName" class="nav-user hidden"></span>
       <button class="nav-btn" id="openAuthBtn">Login / Sign Up</button>
       <button class="nav-btn hidden" id="openOrdersBtn">My Orders</button>
@@ -489,7 +481,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <div class="cart-summary"><strong>Total: ₹<span id="cartTotal">0</span></strong></div>
 
       <div id="checkoutLoginGate" class="login-gate">
-        <p>Log in or create a free account to place your order and track delivery status anytime.</p>
+        <p>Log in or create a free account to place your order and track delivery status in My Orders.</p>
         <button type="button" class="primary-btn" id="cartLoginBtn">Login / Sign Up to Checkout</button>
       </div>
 
@@ -550,23 +542,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- Public Track Order Modal -->
-  <div id="trackModal" class="modal-overlay hidden">
-    <div class="modal-box wide">
-      <div class="drawer-header">
-        <h2>🚚 Track Your Order</h2>
-        <button id="closeTrackBtn" class="icon-btn">&times;</button>
-      </div>
-      <form id="trackForm" class="track-form" style="margin-bottom:1rem;">
-        <input type="text" id="trackOrderCode" placeholder="Order ID (e.g. TOY-1766...)" required />
-        <input type="tel" id="trackPhone" placeholder="10-digit Mobile Number used on order" pattern="[0-9]{10}" required />
-        <button type="submit" class="primary-btn">Check Status</button>
-      </form>
-      <div id="trackError" class="auth-error hidden"></div>
-      <div id="trackResult"></div>
-    </div>
-  </div>
-
   <script>
     let products = [];
     let cart = JSON.parse(localStorage.getItem("toybox_cart") || "[]");
@@ -590,11 +565,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
     const ordersModal = document.getElementById("ordersModal");
     const myOrdersList = document.getElementById("myOrdersList");
-
-    const trackModal = document.getElementById("trackModal");
-    const trackForm = document.getElementById("trackForm");
-    const trackErrorEl = document.getElementById("trackError");
-    const trackResultEl = document.getElementById("trackResult");
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -851,36 +821,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
     document.getElementById("openOrdersBtn").addEventListener("click", openMyOrders);
     document.getElementById("closeOrdersBtn").addEventListener("click", () => ordersModal.classList.add("hidden"));
 
-    document.getElementById("openTrackBtn").addEventListener("click", () => {
-      trackErrorEl.classList.add("hidden");
-      trackResultEl.innerHTML = "";
-      trackModal.classList.remove("hidden");
-    });
-    document.getElementById("closeTrackBtn").addEventListener("click", () => trackModal.classList.add("hidden"));
-
-    trackForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      trackErrorEl.classList.add("hidden");
-      trackResultEl.innerHTML = "<p style='color:#64748b;'>Checking order status...</p>";
-
-      const res = await fetch("/api/track-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          order_code: document.getElementById("trackOrderCode").value,
-          phone: document.getElementById("trackPhone").value
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        trackResultEl.innerHTML = "";
-        trackErrorEl.textContent = data.error || "Order not found.";
-        trackErrorEl.classList.remove("hidden");
-        return;
-      }
-      trackResultEl.innerHTML = renderOrderCard(data);
-    });
-
     document.getElementById("logoutBtn").addEventListener("click", async () => {
       await fetch("/api/auth/logout", { method: "POST" });
       currentUser = null;
@@ -964,12 +904,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
       const smsText = result.sms_sent
         ? "Confirmation SMS sent to your mobile number."
-        : "Save your Order ID above to track progress anytime.";
+        : "Track your live order status anytime inside My Orders.";
 
       orderMsgEl.innerHTML = `
         <div>Order Confirmed! ID: ${escapeHtml(result.order_code)} | Total: ₹${result.total_amount}</div>
         <div class="sms-note">${smsText}</div>
-        <button type="button" class="view-orders-btn" id="viewJustPlacedBtn">Track / View Order</button>
+        <button type="button" class="view-orders-btn" id="viewJustPlacedBtn">Track in My Orders</button>
       `;
       orderMsgEl.classList.remove("hidden");
       document.getElementById("viewJustPlacedBtn").addEventListener("click", () => {
@@ -1111,7 +1051,7 @@ ADMIN_DASHBOARD_HTML = """<!DOCTYPE html>
               <input type="checkbox" name="notify_sms" value="1" /> Notify customer via SMS
             </label>
           {% else %}
-            <span style="font-size:0.82rem; color:#64748b;">Updates show live in My Orders &amp; Track Order.</span>
+            <span style="font-size:0.82rem; color:#64748b;">Updates show live in each customer's My Orders.</span>
           {% endif %}
           <button type="submit" class="save-btn">Save Update</button>
         </div>
@@ -1344,45 +1284,6 @@ def my_orders():
     for order in rows:
         order["items"] = json.loads(order["items_json"])
     return jsonify(rows)
-
-
-@app.route("/api/track-order", methods=["POST"])
-def track_order():
-    data = request.get_json() or {}
-    order_code = str(data.get("order_code", "")).strip().upper()
-    phone_digits = normalize_phone_digits(data.get("phone", ""))
-
-    if not order_code or len(phone_digits) != 10:
-        return jsonify({"error": "Enter a valid Order ID and 10-digit mobile number."}), 400
-
-    with get_db() as db:
-        order = db.fetchone(
-            "SELECT * FROM orders WHERE UPPER(order_code) = ?", (order_code,)
-        )
-
-    if not order:
-        return jsonify({"error": "No order found matching that Order ID and phone number."}), 404
-
-    saved_digits = normalize_phone_digits(order.get("phone", ""))
-    if not hmac.compare_digest(saved_digits, phone_digits):
-        return jsonify({"error": "No order found matching that Order ID and phone number."}), 404
-
-    return jsonify({
-        "order_code": order["order_code"],
-        "customer_name": order["customer_name"],
-        "phone": order["phone"],
-        "address": order["address"],
-        "pincode": order["pincode"],
-        "payment_method": order["payment_method"],
-        "total_amount": order["total_amount"],
-        "status": order["status"],
-        "courier_name": order.get("courier_name") or "",
-        "tracking_number": order.get("tracking_number") or "",
-        "tracking_url": order.get("tracking_url") or "",
-        "created_at": order["created_at"],
-        "updated_at": order.get("updated_at") or order["created_at"],
-        "items": json.loads(order["items_json"]),
-    })
 
 
 @app.route("/api/orders", methods=["GET"])
