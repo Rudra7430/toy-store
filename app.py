@@ -13,10 +13,11 @@ from flask import (
     session,
     url_for,
 )
+from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "d38d4c712d3f106c9675311553ef72ff")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Rudra@7430")
+app.secret_key = os.environ.get("SECRET_KEY", "toybox-change-this-secret-key")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_NAME = os.path.join(BASE_DIR, "toystore.db")
@@ -30,6 +31,16 @@ def get_db():
 
 def init_db():
     with get_db() as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                phone TEXT NOT NULL,
+                password_hash TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+        """)
         conn.execute("""
             CREATE TABLE IF NOT EXISTS products (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -45,6 +56,7 @@ def init_db():
         conn.execute("""
             CREATE TABLE IF NOT EXISTS orders (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER,
                 order_code TEXT NOT NULL,
                 customer_name TEXT NOT NULL,
                 phone TEXT NOT NULL,
@@ -57,6 +69,10 @@ def init_db():
                 created_at TEXT NOT NULL
             )
         """)
+
+        cols = [row["name"] for row in conn.execute("PRAGMA table_info(orders)").fetchall()]
+        if "user_id" not in cols:
+            conn.execute("ALTER TABLE orders ADD COLUMN user_id INTEGER")
 
         count = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]
         if count == 0:
@@ -72,7 +88,7 @@ def init_db():
                 "INSERT INTO products (name, category, age_group, price, stock, emoji, description) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 starter_toys
             )
-            conn.commit()
+        conn.commit()
 
 
 init_db()
@@ -87,18 +103,25 @@ HTML_PAGE = r"""<!DOCTYPE html>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #f7f8fc; color: #1e293b; }
     .navbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.85rem;
       padding: 1rem 5%; background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
       position: sticky; top: 0; z-index: 10; flex-wrap: wrap;
     }
     .logo { font-size: 1.4rem; font-weight: 800; color: #ff5722; }
     #searchInput {
-      flex: 1; min-width: 180px; max-width: 420px; padding: 0.6rem 1rem;
+      flex: 1; min-width: 180px; max-width: 400px; padding: 0.6rem 1rem;
       border: 1px solid #cbd5e1; border-radius: 999px; outline: none;
     }
+    .nav-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .nav-user { font-size: 0.9rem; font-weight: 600; color: #334155; }
+    .nav-btn {
+      background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 0.55rem 0.95rem;
+      border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
+    }
+    .nav-btn:hover { background: #e2e8f0; }
     .cart-btn {
-      background: #1e293b; color: #fff; border: none; padding: 0.65rem 1.2rem;
-      border-radius: 999px; font-weight: 600; cursor: pointer;
+      background: #1e293b; color: #fff; border: none; padding: 0.6rem 1.15rem;
+      border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
     }
     .hero { text-align: center; padding: 2.5rem 5% 1.5rem; }
     .hero h1 { font-size: 2rem; margin-bottom: 0.5rem; }
@@ -134,17 +157,28 @@ HTML_PAGE = r"""<!DOCTYPE html>
       border-radius: 8px; cursor: pointer; font-weight: 600;
     }
     .add-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
     .overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
       display: flex; justify-content: flex-end; z-index: 20;
+    }
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 30;
     }
     .hidden { display: none !important; }
     .drawer {
-      width: 100%; max-width: 420px; background: #fff; height: 100%;
+      width: 100%; max-width: 430px; background: #fff; height: 100%;
       padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;
     }
-    .drawer-header { display: flex; justify-content: space-between; align-items: center; }
-    .icon-btn { background: none; border: none; font-size: 1.8rem; cursor: pointer; }
+    .modal-box {
+      width: 100%; max-width: 420px; background: #fff; border-radius: 14px;
+      padding: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-box.wide { max-width: 620px; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+    .icon-btn { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #334155; }
     .cart-item {
       display: flex; justify-content: space-between; align-items: center;
       padding: 0.6rem 0; border-bottom: 1px solid #e2e8f0; gap: 0.5rem;
@@ -155,24 +189,72 @@ HTML_PAGE = r"""<!DOCTYPE html>
       background: #f8fafc; cursor: pointer; font-weight: 700;
     }
     .cart-summary { font-size: 1.2rem; text-align: right; }
-    .checkout-form { display: flex; flex-direction: column; gap: 0.7rem; }
-    .checkout-form input, .checkout-form textarea, .checkout-form select {
-      padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;
+    .checkout-form, .auth-form { display: flex; flex-direction: column; gap: 0.7rem; }
+    .checkout-form input, .checkout-form textarea, .checkout-form select,
+    .auth-form input {
+      padding: 0.68rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;
     }
     .place-order-btn {
       background: #16a34a; color: #fff; border: none; padding: 0.85rem;
       border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer;
     }
-    .order-message {
-      padding: 0.9rem; border-radius: 8px; background: #dcfce7; color: #166534; font-weight: 600;
+    .primary-btn {
+      background: #ff5722; color: #fff; border: none; padding: 0.78rem 1rem;
+      border-radius: 8px; font-weight: 700; font-size: 0.96rem; cursor: pointer; width: 100%;
     }
+    .login-gate {
+      background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px;
+      padding: 1rem; text-align: center; display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .login-gate p { font-size: 0.92rem; color: #9a3412; }
+    .order-message {
+      padding: 0.95rem; border-radius: 8px; background: #dcfce7; color: #166534;
+      font-weight: 600; display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .view-orders-btn {
+      background: #15803d; color: #fff; border: none; padding: 0.55rem 0.9rem;
+      border-radius: 6px; font-weight: 600; cursor: pointer; width: fit-content;
+    }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .tab-btn {
+      flex: 1; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 8px;
+      background: #f8fafc; font-weight: 700; cursor: pointer; color: #475569;
+    }
+    .tab-btn.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+    .auth-error {
+      background: #fee2e2; color: #b91c1c; padding: 0.65rem; border-radius: 8px;
+      font-size: 0.88rem; margin-bottom: 0.75rem; font-weight: 600;
+    }
+    .my-order-card {
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem;
+      margin-bottom: 0.9rem; background: #f8fafc; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .my-order-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; }
+    .status-pill {
+      padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .status-Confirmed { background: #dbeafe; color: #1d4ed8; }
+    .status-Shipped { background: #fef3c7; color: #b45309; }
+    .status-Delivered { background: #dcfce7; color: #15803d; }
+    .status-Cancelled { background: #fee2e2; color: #b91c1c; }
+    .my-order-items {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 0.65rem 0.8rem; font-size: 0.9rem;
+    }
+    .my-order-meta { font-size: 0.86rem; color: #475569; line-height: 1.45; }
   </style>
 </head>
 <body>
   <header class="navbar">
     <div class="logo">🧸 ToyBox</div>
     <input type="text" id="searchInput" placeholder="Search cars, STEM, plush..." />
-    <button class="cart-btn" id="openCartBtn">Cart (<span id="cartCount">0</span>)</button>
+    <div class="nav-actions">
+      <span id="navUserName" class="nav-user hidden"></span>
+      <button class="nav-btn" id="openAuthBtn">Login / Sign Up</button>
+      <button class="nav-btn hidden" id="openOrdersBtn">My Orders</button>
+      <button class="nav-btn hidden" id="logoutBtn">Logout</button>
+      <button class="cart-btn" id="openCartBtn">Cart (<span id="cartCount">0</span>)</button>
+    </div>
   </header>
 
   <section class="hero">
@@ -190,6 +272,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div id="productGrid" class="product-grid"></div>
   </main>
 
+  <!-- Cart Drawer -->
   <div id="cartOverlay" class="overlay hidden">
     <div class="drawer">
       <div class="drawer-header">
@@ -198,7 +281,13 @@ HTML_PAGE = r"""<!DOCTYPE html>
       </div>
       <div id="cartItems" class="cart-items"></div>
       <div class="cart-summary"><strong>Total: ₹<span id="cartTotal">0</span></strong></div>
-      <form id="checkoutForm" class="checkout-form">
+
+      <div id="checkoutLoginGate" class="login-gate">
+        <p>Log in or create a free account to place your order and view your exact order details &amp; delivery status anytime.</p>
+        <button type="button" class="primary-btn" id="cartLoginBtn">Login / Sign Up to Checkout</button>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form hidden">
         <h3>Delivery Details</h3>
         <input type="text" id="customerName" placeholder="Full Name" required />
         <input type="tel" id="phone" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" required />
@@ -210,7 +299,48 @@ HTML_PAGE = r"""<!DOCTYPE html>
         </select>
         <button type="submit" class="place-order-btn">Place Order</button>
       </form>
+
       <div id="orderMessage" class="order-message hidden"></div>
+    </div>
+  </div>
+
+  <!-- Login / Sign Up Modal -->
+  <div id="authModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="drawer-header">
+        <h2 id="authModalTitle">Welcome Back</h2>
+        <button id="closeAuthBtn" class="icon-btn">&times;</button>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="loginTabBtn">Login</button>
+        <button type="button" class="tab-btn" id="signupTabBtn">Sign Up</button>
+      </div>
+      <div id="authError" class="auth-error hidden"></div>
+
+      <form id="loginForm" class="auth-form">
+        <input type="email" id="loginEmail" placeholder="Email Address" required />
+        <input type="password" id="loginPassword" placeholder="Password" required />
+        <button type="submit" class="primary-btn">Log In</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <input type="text" id="signupName" placeholder="Full Name" required />
+        <input type="email" id="signupEmail" placeholder="Email Address" required />
+        <input type="tel" id="signupPhone" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" required />
+        <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" minlength="6" required />
+        <button type="submit" class="primary-btn">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Orders Modal -->
+  <div id="ordersModal" class="modal-overlay hidden">
+    <div class="modal-box wide">
+      <div class="drawer-header">
+        <h2>📦 My Orders</h2>
+        <button id="closeOrdersBtn" class="icon-btn">&times;</button>
+      </div>
+      <div id="myOrdersList"><p>Loading your orders...</p></div>
     </div>
   </div>
 
@@ -218,6 +348,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     let products = [];
     let cart = JSON.parse(localStorage.getItem("toybox_cart") || "[]");
     let selectedAge = "all";
+    let currentUser = null;
 
     const grid = document.getElementById("productGrid");
     const cartOverlay = document.getElementById("cartOverlay");
@@ -225,6 +356,90 @@ HTML_PAGE = r"""<!DOCTYPE html>
     const cartTotalEl = document.getElementById("cartTotal");
     const cartCountEl = document.getElementById("cartCount");
     const orderMsgEl = document.getElementById("orderMessage");
+
+    const authModal = document.getElementById("authModal");
+    const authErrorEl = document.getElementById("authError");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const loginTabBtn = document.getElementById("loginTabBtn");
+    const signupTabBtn = document.getElementById("signupTabBtn");
+    const authModalTitle = document.getElementById("authModalTitle");
+
+    const ordersModal = document.getElementById("ordersModal");
+    const myOrdersList = document.getElementById("myOrdersList");
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function checkAuth() {
+      const res = await fetch("/api/auth/me");
+      const data = await res.json();
+      currentUser = data.user || null;
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      const navUserName = document.getElementById("navUserName");
+      const openAuthBtn = document.getElementById("openAuthBtn");
+      const openOrdersBtn = document.getElementById("openOrdersBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const loginGate = document.getElementById("checkoutLoginGate");
+      const checkoutForm = document.getElementById("checkoutForm");
+
+      if (currentUser) {
+        navUserName.textContent = `Hi, ${currentUser.name.split(" ")[0]}`;
+        navUserName.classList.remove("hidden");
+        openAuthBtn.classList.add("hidden");
+        openOrdersBtn.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+
+        loginGate.classList.add("hidden");
+        checkoutForm.classList.remove("hidden");
+        if (!document.getElementById("customerName").value) {
+          document.getElementById("customerName").value = currentUser.name;
+        }
+        if (!document.getElementById("phone").value) {
+          document.getElementById("phone").value = currentUser.phone;
+        }
+      } else {
+        navUserName.classList.add("hidden");
+        openAuthBtn.classList.remove("hidden");
+        openOrdersBtn.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+
+        loginGate.classList.remove("hidden");
+        checkoutForm.classList.add("hidden");
+      }
+    }
+
+    function openAuthModal(tab = "login") {
+      authErrorEl.classList.add("hidden");
+      if (tab === "signup") {
+        signupTabBtn.classList.add("active");
+        loginTabBtn.classList.remove("active");
+        signupForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+        authModalTitle.textContent = "Create Account";
+      } else {
+        loginTabBtn.classList.add("active");
+        signupTabBtn.classList.remove("active");
+        loginForm.classList.remove("hidden");
+        signupForm.classList.add("hidden");
+        authModalTitle.textContent = "Welcome Back";
+      }
+      authModal.classList.remove("hidden");
+    }
+
+    function showAuthError(msg) {
+      authErrorEl.textContent = msg;
+      authErrorEl.classList.remove("hidden");
+    }
 
     async function loadProducts() {
       const search = document.getElementById("searchInput").value.trim();
@@ -240,10 +455,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
       }
       grid.innerHTML = products.map(p => `
         <div class="card">
-          <div class="card-emoji">${p.emoji}</div>
-          <span class="badge">${p.category} • Ages ${p.age_group}</span>
-          <h3>${p.name}</h3>
-          <p>${p.description}</p>
+          <div class="card-emoji">${escapeHtml(p.emoji)}</div>
+          <span class="badge">${escapeHtml(p.category)} • Ages ${escapeHtml(p.age_group)}</span>
+          <h3>${escapeHtml(p.name)}</h3>
+          <p>${escapeHtml(p.description)}</p>
           <span class="stock-text">${p.stock > 0 ? `${p.stock} in stock` : "Sold out"}</span>
           <div class="card-footer">
             <span class="price">₹${p.price}</span>
@@ -293,13 +508,52 @@ HTML_PAGE = r"""<!DOCTYPE html>
       cartItemsEl.innerHTML = cart.map(item => `
         <div class="cart-item">
           <div>
-            <strong>${item.name}</strong><br />
+            <strong>${escapeHtml(item.name)}</strong><br />
             <small>₹${item.price} × ${item.qty}</small>
           </div>
           <div class="qty-controls">
             <button onclick="changeQty(${item.id}, -1)">-</button>
             <span>${item.qty}</span>
             <button onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function openMyOrders() {
+      if (!currentUser) {
+        openAuthModal("login");
+        return;
+      }
+      ordersModal.classList.remove("hidden");
+      myOrdersList.innerHTML = "<p>Loading your orders...</p>";
+
+      const res = await fetch("/api/my-orders");
+      if (!res.ok) {
+        myOrdersList.innerHTML = "<p>Please log in again to view your orders.</p>";
+        return;
+      }
+      const orders = await res.json();
+      if (!orders.length) {
+        myOrdersList.innerHTML = "<p style='color:#64748b; padding:1rem 0;'>You haven't placed any orders yet.</p>";
+        return;
+      }
+
+      myOrdersList.innerHTML = orders.map(o => `
+        <div class="my-order-card">
+          <div class="my-order-top">
+            <strong>${escapeHtml(o.order_code)}</strong>
+            <span class="status-pill status-${escapeHtml(o.status)}">${escapeHtml(o.status)}</span>
+          </div>
+          <div class="my-order-meta">
+            Placed on: ${escapeHtml(o.created_at)} • Payment: <strong>${escapeHtml(o.payment_method)}</strong> • Total: <strong>₹${o.total_amount}</strong>
+          </div>
+          <div class="my-order-items">
+            ${o.items.map(item => `<div>• ${escapeHtml(item.name)} × ${item.qty} — ₹${item.price * item.qty}</div>`).join("")}
+          </div>
+          <div class="my-order-meta">
+            <strong>Deliver to:</strong> ${escapeHtml(o.customer_name)} (${escapeHtml(o.phone)})<br />
+            ${escapeHtml(o.address)} — PIN: ${escapeHtml(o.pincode)}
           </div>
         </div>
       `).join("");
@@ -319,12 +573,68 @@ HTML_PAGE = r"""<!DOCTYPE html>
       orderMsgEl.classList.add("hidden");
       cartOverlay.classList.remove("hidden");
     });
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      cartOverlay.classList.add("hidden");
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartOverlay.classList.add("hidden"));
+
+    document.getElementById("openAuthBtn").addEventListener("click", () => openAuthModal("login"));
+    document.getElementById("cartLoginBtn").addEventListener("click", () => openAuthModal("login"));
+    document.getElementById("closeAuthBtn").addEventListener("click", () => authModal.classList.add("hidden"));
+    loginTabBtn.addEventListener("click", () => openAuthModal("login"));
+    signupTabBtn.addEventListener("click", () => openAuthModal("signup"));
+
+    document.getElementById("openOrdersBtn").addEventListener("click", openMyOrders);
+    document.getElementById("closeOrdersBtn").addEventListener("click", () => ordersModal.classList.add("hidden"));
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/auth/logout", { method: "POST" });
+      currentUser = null;
+      document.getElementById("customerName").value = "";
+      document.getElementById("phone").value = "";
+      updateAuthUI();
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authErrorEl.classList.add("hidden");
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: document.getElementById("loginEmail").value,
+          password: document.getElementById("loginPassword").value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) return showAuthError(data.error || "Login failed.");
+      currentUser = data.user;
+      loginForm.reset();
+      authModal.classList.add("hidden");
+      updateAuthUI();
+    });
+
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authErrorEl.classList.add("hidden");
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("signupName").value,
+          email: document.getElementById("signupEmail").value,
+          phone: document.getElementById("signupPhone").value,
+          password: document.getElementById("signupPassword").value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) return showAuthError(data.error || "Sign up failed.");
+      currentUser = data.user;
+      signupForm.reset();
+      authModal.classList.add("hidden");
+      updateAuthUI();
     });
 
     document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!currentUser) return openAuthModal("login");
       if (!cart.length) return alert("Add at least one toy to your cart first.");
 
       const payload = {
@@ -344,18 +654,29 @@ HTML_PAGE = r"""<!DOCTYPE html>
       const result = await res.json();
 
       if (!res.ok) {
+        if (res.status === 401) openAuthModal("login");
         alert(result.error || "Could not place order.");
         return;
       }
 
       cart = [];
       saveCart();
-      e.target.reset();
+      document.getElementById("address").value = "";
+      document.getElementById("pincode").value = "";
       loadProducts();
-      orderMsgEl.textContent = `Order Confirmed! ID: ${result.order_code} | Total: ₹${result.total_amount}`;
+
+      orderMsgEl.innerHTML = `
+        <div>Order Confirmed! ID: ${escapeHtml(result.order_code)} | Total: ₹${result.total_amount}</div>
+        <button type="button" class="view-orders-btn" id="viewJustPlacedBtn">View Order Details</button>
+      `;
       orderMsgEl.classList.remove("hidden");
+      document.getElementById("viewJustPlacedBtn").addEventListener("click", () => {
+        cartOverlay.classList.add("hidden");
+        openMyOrders();
+      });
     });
 
+    checkAuth();
     loadProducts();
     renderCart();
   </script>
@@ -480,8 +801,83 @@ def get_products():
     return jsonify([dict(row) for row in rows])
 
 
+@app.route("/api/auth/me", methods=["GET"])
+def auth_me():
+    user_id = session.get("user_id")
+    if not user_id:
+        return jsonify({"user": None})
+    with get_db() as conn:
+        user = conn.execute(
+            "SELECT id, name, email, phone FROM users WHERE id = ?", (user_id,)
+        ).fetchone()
+    if not user:
+        session.pop("user_id", None)
+        return jsonify({"user": None})
+    return jsonify({"user": dict(user)})
+
+
+@app.route("/api/auth/register", methods=["POST"])
+def auth_register():
+    data = request.get_json() or {}
+    name = str(data.get("name", "")).strip()
+    email = str(data.get("email", "")).strip().lower()
+    phone = str(data.get("phone", "")).strip()
+    password = str(data.get("password", ""))
+
+    if not name or not email or not phone or len(password) < 6:
+        return jsonify({"error": "Fill all fields and use a password of at least 6 characters."}), 400
+
+    pw_hash = generate_password_hash(password)
+    try:
+        with get_db() as conn:
+            cur = conn.execute(
+                "INSERT INTO users (name, email, phone, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+                (name, email, phone, pw_hash, datetime.now().isoformat(timespec="seconds"))
+            )
+            user_id = cur.lastrowid
+            conn.commit()
+    except sqlite3.IntegrityError:
+        return jsonify({"error": "An account with this email already exists. Try logging in."}), 409
+
+    session["user_id"] = user_id
+    return jsonify({"user": {"id": user_id, "name": name, "email": email, "phone": phone}}), 201
+
+
+@app.route("/api/auth/login", methods=["POST"])
+def auth_login():
+    data = request.get_json() or {}
+    email = str(data.get("email", "")).strip().lower()
+    password = str(data.get("password", ""))
+
+    with get_db() as conn:
+        user = conn.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+
+    if not user or not check_password_hash(user["password_hash"], password):
+        return jsonify({"error": "Invalid email or password."}), 401
+
+    session["user_id"] = user["id"]
+    return jsonify({
+        "user": {
+            "id": user["id"],
+            "name": user["name"],
+            "email": user["email"],
+            "phone": user["phone"]
+        }
+    })
+
+
+@app.route("/api/auth/logout", methods=["POST"])
+def auth_logout():
+    session.pop("user_id", None)
+    return jsonify({"message": "Logged out."})
+
+
 @app.route("/api/orders", methods=["POST"])
 def create_order():
+    user_id = session.get("user_id")
+    if not user_id:
+        return jsonify({"error": "Please log in to place an order."}), 401
+
     data = request.get_json() or {}
     items = data.get("items", [])
 
@@ -515,9 +911,10 @@ def create_order():
 
         order_code = f"TOY-{int(datetime.now().timestamp())}"
         conn.execute("""
-            INSERT INTO orders (order_code, customer_name, phone, address, pincode, payment_method, items_json, total_amount, status, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO orders (user_id, order_code, customer_name, phone, address, pincode, payment_method, items_json, total_amount, status, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
+            user_id,
             order_code,
             data["customer_name"].strip(),
             data["phone"].strip(),
@@ -536,6 +933,25 @@ def create_order():
         "order_code": order_code,
         "total_amount": total_amount
     }), 201
+
+
+@app.route("/api/my-orders", methods=["GET"])
+def my_orders():
+    user_id = session.get("user_id")
+    if not user_id:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    with get_db() as conn:
+        rows = conn.execute(
+            "SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC", (user_id,)
+        ).fetchall()
+
+    orders = []
+    for r in rows:
+        order = dict(r)
+        order["items"] = json.loads(order["items_json"])
+        orders.append(order)
+    return jsonify(orders)
 
 
 @app.route("/api/orders", methods=["GET"])
@@ -587,7 +1003,7 @@ def update_order_status(order_id):
 
 @app.route("/admin/logout")
 def admin_logout():
-    session.clear()
+    session.pop("is_admin", None)
     return redirect(url_for("admin_panel"))
 
 
