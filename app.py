@@ -1,8 +1,9 @@
+from contextlib import contextmanager
+from datetime import datetime
 import hmac
 import json
 import os
 import sqlite3
-from datetime import datetime
 from flask import (
     Flask,
     Response,
@@ -15,6 +16,13 @@ from flask import (
 )
 from werkzeug.security import check_password_hash, generate_password_hash
 
+try:
+    import psycopg2
+    from psycopg2.extras import RealDictCursor
+except ImportError:
+    psycopg2 = None
+    RealDictCursor = None
+
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "toybox-change-this-secret-key")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
@@ -22,28 +30,96 @@ ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_NAME = os.path.join(BASE_DIR, "toystore.db")
 
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+if DATABASE_URL.startswith("psql "):
+    DATABASE_URL = DATABASE_URL[5:].strip()
+DATABASE_URL = DATABASE_URL.strip("'\"")
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
+USE_POSTGRES = bool(DATABASE_URL)
+
+
+class DBWrapper:
+    def __init__(self, conn, is_pg):
+        self.conn = conn
+        self.is_pg = is_pg
+
+    def _sql(self, query):
+        return query.replace("?", "%s") if self.is_pg else query
+
+    def execute(self, query, params=()):
+        cur = (
+            self.conn.cursor(cursor_factory=RealDictCursor)
+            if self.is_pg
+            else self.conn.cursor()
+        )
+        cur.execute(self._sql(query), params)
+        return cur
+
+    def fetchone(self, query, params=()):
+        cur = self.execute(query, params)
+        row = cur.fetchone()
+        cur.close()
+        return dict(row) if row is not None else None
+
+    def fetchall(self, query, params=()):
+        cur = self.execute(query, params)
+        rows = cur.fetchall()
+        cur.close()
+        return [dict(r) for r in rows]
+
+    def executemany(self, query, seq_of_params):
+        cur = self.conn.cursor()
+        cur.executemany(self._sql(query), seq_of_params)
+        cur.close()
+
+
+@contextmanager
 def get_db():
-    conn = sqlite3.connect(DB_NAME, timeout=15)
-    conn.row_factory = sqlite3.Row
-    return conn
+    if USE_POSTGRES:
+        if psycopg2 is None:
+            raise RuntimeError("psycopg2-binary is not installed. Add it to requirements.txt.")
+        conn = psycopg2.connect(DATABASE_URL, connect_timeout=15)
+        try:
+            yield DBWrapper(conn, True)
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+    else:
+        conn = sqlite3.connect(DB_NAME, timeout=15)
+        conn.row_factory = sqlite3.Row
+        try:
+            yield DBWrapper(conn, False)
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
 
 
 def init_db():
-    with get_db() as conn:
-        conn.execute("""
+    with get_db() as db:
+        pk = "SERIAL PRIMARY KEY" if db.is_pg else "INTEGER PRIMARY KEY AUTOINCREMENT"
+
+        db.execute(f"""
             CREATE TABLE IF NOT EXISTS users (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id {pk},
                 name TEXT NOT NULL,
                 email TEXT NOT NULL UNIQUE,
                 phone TEXT NOT NULL,
                 password_hash TEXT NOT NULL,
                 created_at TEXT NOT NULL
             )
-        """)
-        conn.execute("""
+        """).close()
+
+        db.execute(f"""
             CREATE TABLE IF NOT EXISTS products (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id {pk},
                 name TEXT NOT NULL,
                 category TEXT NOT NULL,
                 age_group TEXT NOT NULL,
@@ -52,10 +128,11 @@ def init_db():
                 emoji TEXT NOT NULL,
                 description TEXT NOT NULL
             )
-        """)
-        conn.execute("""
+        """).close()
+
+        db.execute(f"""
             CREATE TABLE IF NOT EXISTS orders (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id {pk},
                 user_id INTEGER,
                 order_code TEXT NOT NULL,
                 customer_name TEXT NOT NULL,
@@ -68,13 +145,16 @@ def init_db():
                 status TEXT NOT NULL,
                 created_at TEXT NOT NULL
             )
-        """)
+        """).close()
 
-        cols = [row["name"] for row in conn.execute("PRAGMA table_info(orders)").fetchall()]
-        if "user_id" not in cols:
-            conn.execute("ALTER TABLE orders ADD COLUMN user_id INTEGER")
+        if db.is_pg:
+            db.execute("ALTER TABLE orders ADD COLUMN IF NOT EXISTS user_id INTEGER").close()
+        else:
+            cols = [row["name"] for row in db.fetchall("PRAGMA table_info(orders)")]
+            if "user_id" not in cols:
+                db.execute("ALTER TABLE orders ADD COLUMN user_id INTEGER").close()
 
-        count = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]
+        count = db.fetchone("SELECT COUNT(*) AS cnt FROM products")["cnt"]
         if count == 0:
             starter_toys = [
                 ("1:64 Alloy Die-Cast Supercar", "Die-Cast", "4-7", 299, 20, "🏎️", "Metal body pull-back sports car with opening doors."),
@@ -84,11 +164,10 @@ def init_db():
                 ("Plush Astronaut Teddy (35cm)", "Plush", "0-3", 449, 18, "🧸", "Ultra-soft washable cotton plushie, BIS safety certified."),
                 ("Magnetic Building Tiles (42 Pcs)", "Educational", "4-7", 1199, 10, "🧱", "3D translucent magnetic blocks for creative structures.")
             ]
-            conn.executemany(
+            db.executemany(
                 "INSERT INTO products (name, category, age_group, price, stock, emoji, description) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                starter_toys
+                starter_toys,
             )
-        conn.commit()
 
 
 init_db()
@@ -272,7 +351,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div id="productGrid" class="product-grid"></div>
   </main>
 
-  <!-- Cart Drawer -->
   <div id="cartOverlay" class="overlay hidden">
     <div class="drawer">
       <div class="drawer-header">
@@ -304,7 +382,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- Login / Sign Up Modal -->
   <div id="authModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="drawer-header">
@@ -333,7 +410,6 @@ HTML_PAGE = r"""<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- My Orders Modal -->
   <div id="ordersModal" class="modal-overlay hidden">
     <div class="modal-box wide">
       <div class="drawer-header">
@@ -723,6 +799,9 @@ ADMIN_DASHBOARD_HTML = """<!DOCTYPE html>
   <style>
     body { font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 1.5rem 5%; }
     .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    .db-pill { display: inline-block; padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-top: 0.35rem; }
+    .db-pg { background: #dcfce7; color: #166534; }
+    .db-sqlite { background: #fef3c7; color: #92400e; }
     .btn { background: #1e293b; color: #fff; padding: 0.55rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
     .btn-red { background: #dc2626; }
     .order-card { background: #fff; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
@@ -734,7 +813,12 @@ ADMIN_DASHBOARD_HTML = """<!DOCTYPE html>
 </head>
 <body>
   <div class="top">
-    <h1>📦 ToyBox Orders ({{ orders|length }})</h1>
+    <div>
+      <h1 style="margin:0;">📦 ToyBox Orders ({{ orders|length }})</h1>
+      <span class="db-pill {{ 'db-pg' if is_pg else 'db-sqlite' }}">
+        {{ '● Connected: PostgreSQL (Permanent)' if is_pg else '● SQLite (Temporary — add DATABASE_URL in Render)' }}
+      </span>
+    </div>
     <div style="display:flex; gap:0.6rem;">
       <a href="/" class="btn">View Store</a>
       <a href="/admin/logout" class="btn btn-red">Logout</a>
@@ -795,10 +879,11 @@ def get_products():
     if search:
         query += " AND (LOWER(name) LIKE ? OR LOWER(category) LIKE ?)"
         params.extend([f"%{search}%", f"%{search}%"])
+    query += " ORDER BY id ASC"
 
-    with get_db() as conn:
-        rows = conn.execute(query, params).fetchall()
-    return jsonify([dict(row) for row in rows])
+    with get_db() as db:
+        rows = db.fetchall(query, tuple(params))
+    return jsonify(rows)
 
 
 @app.route("/api/auth/me", methods=["GET"])
@@ -806,14 +891,14 @@ def auth_me():
     user_id = session.get("user_id")
     if not user_id:
         return jsonify({"user": None})
-    with get_db() as conn:
-        user = conn.execute(
+    with get_db() as db:
+        user = db.fetchone(
             "SELECT id, name, email, phone FROM users WHERE id = ?", (user_id,)
-        ).fetchone()
+        )
     if not user:
         session.pop("user_id", None)
         return jsonify({"user": None})
-    return jsonify({"user": dict(user)})
+    return jsonify({"user": user})
 
 
 @app.route("/api/auth/register", methods=["POST"])
@@ -828,15 +913,27 @@ def auth_register():
         return jsonify({"error": "Fill all fields and use a password of at least 6 characters."}), 400
 
     pw_hash = generate_password_hash(password)
+    integrity_errors = (sqlite3.IntegrityError,)
+    if psycopg2 is not None:
+        integrity_errors = (sqlite3.IntegrityError, psycopg2.IntegrityError)
+
     try:
-        with get_db() as conn:
-            cur = conn.execute(
-                "INSERT INTO users (name, email, phone, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
-                (name, email, phone, pw_hash, datetime.now().isoformat(timespec="seconds"))
-            )
-            user_id = cur.lastrowid
-            conn.commit()
-    except sqlite3.IntegrityError:
+        with get_db() as db:
+            now = datetime.now().isoformat(timespec="seconds")
+            if db.is_pg:
+                row = db.fetchone(
+                    "INSERT INTO users (name, email, phone, password_hash, created_at) VALUES (?, ?, ?, ?, ?) RETURNING id",
+                    (name, email, phone, pw_hash, now),
+                )
+                user_id = row["id"]
+            else:
+                cur = db.execute(
+                    "INSERT INTO users (name, email, phone, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+                    (name, email, phone, pw_hash, now),
+                )
+                user_id = cur.lastrowid
+                cur.close()
+    except integrity_errors:
         return jsonify({"error": "An account with this email already exists. Try logging in."}), 409
 
     session["user_id"] = user_id
@@ -849,8 +946,8 @@ def auth_login():
     email = str(data.get("email", "")).strip().lower()
     password = str(data.get("password", ""))
 
-    with get_db() as conn:
-        user = conn.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+    with get_db() as db:
+        user = db.fetchone("SELECT * FROM users WHERE email = ?", (email,))
 
     if not user or not check_password_hash(user["password_hash"], password):
         return jsonify({"error": "Invalid email or password."}), 401
@@ -861,7 +958,7 @@ def auth_login():
             "id": user["id"],
             "name": user["name"],
             "email": user["email"],
-            "phone": user["phone"]
+            "phone": user["phone"],
         }
     })
 
@@ -885,32 +982,39 @@ def create_order():
     if not items or any(not str(data.get(f, "")).strip() for f in required_fields):
         return jsonify({"error": "Please fill all shipping fields and add at least one toy."}), 400
 
-    with get_db() as conn:
+    with get_db() as db:
         total_amount = 0
         verified_items = []
 
         for item in items:
-            product = conn.execute("SELECT * FROM products WHERE id = ?", (item["id"],)).fetchone()
-            qty = int(item.get("qty", 0))
+            try:
+                product_id = int(item["id"])
+                qty = int(item.get("qty", 0))
+            except (KeyError, TypeError, ValueError):
+                return jsonify({"error": "Invalid product in cart."}), 400
+
+            product = db.fetchone("SELECT * FROM products WHERE id = ?", (product_id,))
             if not product or qty <= 0:
                 return jsonify({"error": "Invalid product in cart."}), 400
             if product["stock"] < qty:
                 return jsonify({"error": f"Only {product['stock']} left in stock for {product['name']}."}), 400
 
-            line_total = product["price"] * qty
-            total_amount += line_total
+            total_amount += product["price"] * qty
             verified_items.append({
                 "id": product["id"],
                 "name": product["name"],
                 "price": product["price"],
-                "qty": qty
+                "qty": qty,
             })
 
         for item in verified_items:
-            conn.execute("UPDATE products SET stock = stock - ? WHERE id = ?", (item["qty"], item["id"]))
+            db.execute(
+                "UPDATE products SET stock = stock - ? WHERE id = ?",
+                (item["qty"], item["id"]),
+            ).close()
 
         order_code = f"TOY-{int(datetime.now().timestamp())}"
-        conn.execute("""
+        db.execute("""
             INSERT INTO orders (user_id, order_code, customer_name, phone, address, pincode, payment_method, items_json, total_amount, status, created_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
@@ -924,14 +1028,13 @@ def create_order():
             json.dumps(verified_items),
             total_amount,
             "Confirmed",
-            datetime.now().isoformat(timespec="seconds")
-        ))
-        conn.commit()
+            datetime.now().isoformat(timespec="seconds"),
+        )).close()
 
     return jsonify({
         "message": "Order placed successfully!",
         "order_code": order_code,
-        "total_amount": total_amount
+        "total_amount": total_amount,
     }), 201
 
 
@@ -941,26 +1044,23 @@ def my_orders():
     if not user_id:
         return jsonify({"error": "Unauthorized"}), 401
 
-    with get_db() as conn:
-        rows = conn.execute(
+    with get_db() as db:
+        rows = db.fetchall(
             "SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC", (user_id,)
-        ).fetchall()
+        )
 
-    orders = []
-    for r in rows:
-        order = dict(r)
+    for order in rows:
         order["items"] = json.loads(order["items_json"])
-        orders.append(order)
-    return jsonify(orders)
+    return jsonify(rows)
 
 
 @app.route("/api/orders", methods=["GET"])
 def list_orders():
     if not session.get("is_admin"):
         return jsonify({"error": "Unauthorized"}), 401
-    with get_db() as conn:
-        rows = conn.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()
-    return jsonify([dict(row) for row in rows])
+    with get_db() as db:
+        rows = db.fetchall("SELECT * FROM orders ORDER BY id DESC")
+    return jsonify(rows)
 
 
 @app.route("/admin")
@@ -968,16 +1068,13 @@ def admin_panel():
     if not session.get("is_admin"):
         return render_template_string(ADMIN_LOGIN_HTML, error=None)
 
-    with get_db() as conn:
-        rows = conn.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()
+    with get_db() as db:
+        rows = db.fetchall("SELECT * FROM orders ORDER BY id DESC")
 
-    orders = []
-    for r in rows:
-        order = dict(r)
+    for order in rows:
         order["items"] = json.loads(order["items_json"])
-        orders.append(order)
 
-    return render_template_string(ADMIN_DASHBOARD_HTML, orders=orders)
+    return render_template_string(ADMIN_DASHBOARD_HTML, orders=rows, is_pg=USE_POSTGRES)
 
 
 @app.route("/admin/login", methods=["POST"])
@@ -995,9 +1092,8 @@ def update_order_status(order_id):
         return redirect(url_for("admin_panel"))
     new_status = request.form.get("status", "Confirmed")
     if new_status in {"Confirmed", "Shipped", "Delivered", "Cancelled"}:
-        with get_db() as conn:
-            conn.execute("UPDATE orders SET status = ? WHERE id = ?", (new_status, order_id))
-            conn.commit()
+        with get_db() as db:
+            db.execute("UPDATE orders SET status = ? WHERE id = ?", (new_status, order_id)).close()
     return redirect(url_for("admin_panel"))
 
 
