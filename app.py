@@ -1,5 +1,5 @@
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import datetime, timedelta
 import hmac
 import json
 import os
@@ -28,6 +28,10 @@ except ImportError:
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "toybox-change-this-secret-key")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
+
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 TEXTBEE_API_KEY = os.environ.get("TEXTBEE_API_KEY", "").strip()
 TEXTBEE_DEVICE_ID = os.environ.get("TEXTBEE_DEVICE_ID", "").strip()
@@ -80,10 +84,12 @@ def format_indian_phone(phone):
     return f"+{digits}" if digits else ""
 
 
-def sanitize_url(url):
+def sanitize_url(url, allow_static=False):
     url = str(url or "").strip()
     if not url:
         return ""
+    if allow_static and url.startswith("/static/"):
+        return url
     lower = url.lower()
     if lower.startswith(("http://", "https://")):
         return url
@@ -299,7 +305,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ToyBox.in — Online Toy Store for Kids &amp; Collectors</title>
+  <title>ToyBox — Online Toy Store for Kids &amp; Collectors</title>
   <style>
     :root {
       --nav-dark: #131921;
@@ -710,7 +716,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <!-- Top Amazon-Style Header -->
   <header class="top-nav">
     <div class="brand" id="brandHomeBtn">
-      <span class="brand-name">toybox</span><span class="brand-in">.in</span>
+      <span class="brand-name">ToyBox</span><span class="brand-in">store</span>
     </div>
 
     <div class="deliver-to">
@@ -729,7 +735,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <option value="Board Games">Board Games</option>
         <option value="Outdoor">Outdoor</option>
       </select>
-      <input type="text" id="searchInput" placeholder="Search ToyBox.in — die-cast cars, RC trucks, drones, STEM..." />
+      <input type="text" id="searchInput" placeholder="Search ToyBox — die-cast cars, RC trucks, drones, STEM..." />
       <button type="submit" class="search-submit" aria-label="Search">🔍</button>
     </form>
 
@@ -844,7 +850,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <button class="back-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to top</button>
   <footer class="footer-main">
     <div>
-      <h4>ToyBox.in</h4>
+      <h4>ToyBox Store</h4>
       <p>Your trusted online destination for safe, durable, and inspiring toys delivered across India.</p>
     </div>
     <div>
@@ -866,7 +872,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       </ul>
     </div>
   </footer>
-  <div class="footer-bottom">© 2026 ToyBox.in — All Rights Reserved</div>
+  <div class="footer-bottom">© 2026 ToyBox Store — All Rights Reserved</div>
 
   <!-- Cart Drawer -->
   <div id="cartOverlay" class="overlay hidden">
@@ -1036,7 +1042,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     function renderProductMedia(p) {
-      if (p.image_url && /^https?:\/\//i.test(p.image_url)) {
+      if (p.image_url && (/^https?:\/\//i.test(p.image_url) || p.image_url.startsWith("/static/"))) {
         return `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />`;
       }
       return `<div class="p-emoji-art">${escapeHtml(p.emoji)}</div>`;
@@ -1100,7 +1106,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     async function checkAuth() {
-      const res = await fetch("/api/auth/me");
+      const res = await fetch("/api/auth/me", { cache: "no-store" });
       const data = await res.json();
       currentUser = data.user || null;
       updateAuthUI();
@@ -1353,7 +1359,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       ordersModal.classList.remove("hidden");
       myOrdersList.innerHTML = "<p>Loading your orders...</p>";
 
-      const res = await fetch("/api/my-orders");
+      const res = await fetch("/api/my-orders", { cache: "no-store" });
       if (!res.ok) {
         myOrdersList.innerHTML = "<p>Please sign in again to view your orders.</p>";
         return;
@@ -1546,7 +1552,7 @@ ADMIN_LOGIN_HTML = """<!DOCTYPE html>
 </head>
 <body>
   <div class="box">
-    <h1>🔒 ToyBox.in Admin</h1>
+    <h1>🔒 ToyBox Admin</h1>
     {% if error %}<div class="err">{{ error }}</div>{% endif %}
     <form method="POST" action="/admin/login">
       <input type="password" name="password" placeholder="Enter Admin Password" required autofocus />
@@ -1633,7 +1639,7 @@ ADMIN_DASHBOARD_HTML = """<!DOCTYPE html>
         <input type="number" name="stock" placeholder="Stock Qty" min="0" value="15" required />
         <input type="text" name="emoji" placeholder="Icon Emoji (e.g. 🏎️)" value="🎁" required />
         <input type="text" name="badge" placeholder="Badge (e.g. Best Seller, New Arrival)" />
-        <input type="text" name="image_url" placeholder="Optional Image URL (https://...)" />
+        <input type="text" name="image_url" placeholder="Image URL or /static/images/photo.png" />
         <input type="text" name="description" placeholder="Short description" required style="grid-column: 1 / -1;" />
         <button type="submit" class="save-btn" style="width:fit-content;">Add Toy to Catalog</button>
       </form>
@@ -1792,6 +1798,7 @@ def auth_register():
     except integrity_errors:
         return jsonify({"error": "An account with this email already exists. Try signing in."}), 409
 
+    session.permanent = True
     session["user_id"] = user_id
     return jsonify({"user": {"id": user_id, "name": name, "email": email, "phone": phone}}), 201
 
@@ -1808,6 +1815,7 @@ def auth_login():
     if not user or not check_password_hash(user["password_hash"], password):
         return jsonify({"error": "Invalid email or password."}), 401
 
+    session.permanent = True
     session["user_id"] = user["id"]
     return jsonify({
         "user": {
@@ -1974,6 +1982,7 @@ def admin_panel():
 def admin_login():
     password = request.form.get("password", "")
     if hmac.compare_digest(password, ADMIN_PASSWORD):
+        session.permanent = True
         session["is_admin"] = True
         return redirect(url_for("admin_panel"))
     return render_template_string(ADMIN_LOGIN_HTML, error="Wrong password. Try again."), 401
@@ -1989,7 +1998,7 @@ def admin_add_product():
     age_group = request.form.get("age_group", "4-7").strip()
     emoji = request.form.get("emoji", "🎁").strip() or "🎁"
     badge = request.form.get("badge", "").strip()
-    image_url = sanitize_url(request.form.get("image_url", ""))
+    image_url = sanitize_url(request.form.get("image_url", ""), allow_static=True)
     description = request.form.get("description", "").strip()
 
     try:
