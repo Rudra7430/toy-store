@@ -51,23 +51,23 @@ USE_POSTGRES = bool(DATABASE_URL)
 VALID_STATUSES = ("Confirmed", "Packed", "Shipped", "Delivered", "Cancelled")
 
 CATALOG_TOYS = [
-    ("1:64 Alloy Die-Cast Supercar", "Die-Cast", "4-7", 299, 499, 20, "🏎️", "Metal body pull-back sports car with opening doors and rubber grip tires.", 4.7, 1420, "Best Seller", ""),
-    ("Solar Robotics 6-in-1 STEM Kit", "STEM", "8+", 899, 1399, 12, "🤖", "Build 6 solar-powered working robots—space rover, boat, windmill & more. No batteries required.", 4.6, 864, "ToyBox's Choice", ""),
-    ("Wooden Montessori Rainbow Stacker", "Educational", "0-3", 549, 799, 15, "🌈", "Non-toxic natural beechwood nesting arches painted with child-safe water colors.", 4.8, 632, "Best Seller", ""),
-    ("RC Off-Road Stunt Monster Truck", "RC Toys", "8+", 1499, 2499, 8, "🚙", "2.4GHz rechargeable 4WD remote control truck with independent shock absorbers and LED headlights.", 4.5, 1105, "Limited Deal", ""),
+    ("1:64 Alloy Die-Cast Supercar", "Die-Cast", "4-7", 299, 499, 20, "🏎️", "Metal body pull-back sports car with opening doors and rubber grip tires.", 4.7, 1420, "Best Seller", "/static/images/supercar.png"),
+    ("Solar Robotics 6-in-1 STEM Kit", "STEM", "8+", 899, 1399, 12, "🤖", "Build 6 solar-powered working robots—space rover, boat, windmill & more. No batteries required.", 4.6, 864, "ToyBox Pick", "/static/images/solar-rover.png"),
+    ("Wooden Montessori Rainbow Stacker", "Educational", "0-3", 549, 799, 15, "🌈", "Non-toxic natural beechwood nesting arches painted with child-safe water colors.", 4.8, 632, "Best Seller", "/static/images/rainbow-stacker.png"),
+    ("RC Off-Road Stunt Monster Truck", "RC Toys", "8+", 1499, 2499, 8, "🚙", "2.4GHz rechargeable 4WD remote control truck with independent shock absorbers and LED headlights.", 4.5, 1105, "Flash Deal", "/static/images/rc-truck.png"),
     ("Plush Astronaut Teddy (35cm)", "Plush", "0-3", 449, 699, 18, "🧸", "Ultra-soft washable cotton plushie with embroidered details, BIS safety certified.", 4.7, 940, "Top Rated", ""),
     ("Magnetic Building Tiles (42 Pcs)", "Educational", "4-7", 1199, 1899, 10, "🧱", "3D translucent magnetic geometric blocks for castles, rockets, and creative STEM structures.", 4.8, 1580, "Best Seller", ""),
     ("Die-Cast 5-Car Racing Collector Pack", "Die-Cast", "4-7", 799, 1199, 16, "🏁", "Set of 5 authentic 1:64 scale alloy race cars with metallic paint and smooth free-wheel axles.", 4.9, 2140, "Best Seller", ""),
-    ("1:32 Alloy Muscle Car (Light & Sound)", "Die-Cast", "4-7", 649, 999, 14, "🚗", "Heavy die-cast metal coupe with realistic engine rev sounds, working headlights, and pull-back action.", 4.6, 728, "Limited Deal", ""),
-    ("2.4GHz High-Speed Drift RC Sports Car", "RC Toys", "8+", 1899, 2999, 9, "⚡", "4WD drift racer reaching 25 km/h with swappable drift & racing tires plus dual rechargeable batteries.", 4.7, 895, "ToyBox's Choice", ""),
+    ("1:32 Alloy Muscle Car (Light & Sound)", "Die-Cast", "4-7", 649, 999, 14, "🚗", "Heavy die-cast metal coupe with realistic engine rev sounds, working headlights, and pull-back action.", 4.6, 728, "Flash Deal", ""),
+    ("2.4GHz High-Speed Drift RC Sports Car", "RC Toys", "8+", 1899, 2999, 9, "⚡", "4WD drift racer reaching 25 km/h with swappable drift & racing tires plus dual rechargeable batteries.", 4.7, 895, "ToyBox Pick", ""),
     ("Mini Hand-Sensor Hover Drone", "RC Toys", "8+", 1299, 1999, 11, "🛸", "360-degree obstacle-avoidance induction UFO drone with soft protective cage for safe indoor flying.", 4.4, 512, "New Arrival", ""),
     ("Electronic Circuit Explorer Lab (100+ Projects)", "STEM", "8+", 1349, 1999, 13, "🔬", "Snap-together electronics kit to build alarms, FM radios, flying fans, and light sensors safely.", 4.8, 610, "Top Rated", ""),
-    ("Beginner Astronomical Space Telescope", "STEM", "8+", 1599, 2499, 7, "🔭", "Lightweight refractor telescope with 20x/30x/40x eyepieces, compass, and adjustable tabletop tripod.", 4.5, 384, "Limited Deal", ""),
+    ("Beginner Astronomical Space Telescope", "STEM", "8+", 1599, 2499, 7, "🔭", "Lightweight refractor telescope with 20x/30x/40x eyepieces, compass, and adjustable tabletop tripod.", 4.5, 384, "Flash Deal", ""),
     ("Magnetic Folding Wooden Chess & Ludo Set", "Board Games", "8+", 599, 899, 22, "♟️", "2-in-1 travel-friendly magnetic strategy board with smooth carved pieces and velvet storage slots.", 4.6, 1290, "Best Seller", ""),
     ("3x3 High-Speed Stickerless Magic Cube", "Board Games", "4-7", 249, 399, 35, "🧊", "Anti-pop corner-cutting speed cube pre-lubricated for ultra-smooth competitive turns.", 4.7, 3120, "Best Seller", ""),
-    ("Reversible Mood Octopus Plushie (25cm)", "Plush", "0-3", 349, 599, 25, "🐙", "Flip-inside-out double-sided plush companion made with hypoallergenic velvety fabric.", 4.6, 1840, "Limited Deal", ""),
-    ("Musical Baby Activity Walker & Piano", "Educational", "0-3", 1099, 1699, 10, "🎹", "Sit-to-stand learning walker with detachable musical keyboard, spinning gears, and lockable wheels.", 4.5, 476, "ToyBox's Choice", ""),
-    ("Deluxe 150-Piece Art & Sketch Briefcase", "Educational", "4-7", 699, 1199, 19, "🎨", "Complete creative studio with oil pastels, watercolors, markers, crayons, and colored pencils.", 4.6, 982, "Limited Deal", ""),
+    ("Reversible Mood Octopus Plushie (25cm)", "Plush", "0-3", 349, 599, 25, "🐙", "Flip-inside-out double-sided plush companion made with hypoallergenic velvety fabric.", 4.6, 1840, "Flash Deal", ""),
+    ("Musical Baby Activity Walker & Piano", "Educational", "0-3", 1099, 1699, 10, "🎹", "Sit-to-stand learning walker with detachable musical keyboard, spinning gears, and lockable wheels.", 4.5, 476, "ToyBox Pick", ""),
+    ("Deluxe 150-Piece Art & Sketch Briefcase", "Educational", "4-7", 699, 1199, 19, "🎨", "Complete creative studio with oil pastels, watercolors, markers, crayons, and colored pencils.", 4.6, 982, "Flash Deal", ""),
     ("Foldable Kids Pop-Up Rocket Play Tent", "Outdoor", "0-3", 999, 1599, 12, "🚀", "Spacious space-themed indoor/outdoor playhouse with breathable mesh windows and carry bag.", 4.7, 745, "New Arrival", ""),
 ]
 
@@ -280,7 +280,7 @@ def init_db():
 
         existing = {
             row["name"]: row
-            for row in db.fetchall("SELECT id, name, mrp FROM products")
+            for row in db.fetchall("SELECT id, name, mrp, image_url FROM products")
         }
         for toy in CATALOG_TOYS:
             name, category, age_group, price, mrp, stock, emoji, desc, rating, reviews, badge, image_url = toy
@@ -290,12 +290,18 @@ def init_db():
                     (name, category, age_group, price, mrp, stock, emoji, description, rating, reviews_count, badge, image_url)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, toy).close()
-            elif not existing[name].get("mrp"):
-                db.execute("""
-                    UPDATE products
-                    SET mrp = ?, rating = ?, reviews_count = ?, badge = ?, description = ?
-                    WHERE id = ?
-                """, (mrp, rating, reviews, badge, desc, existing[name]["id"])).close()
+            else:
+                if not existing[name].get("mrp"):
+                    db.execute("""
+                        UPDATE products
+                        SET mrp = ?, rating = ?, reviews_count = ?, badge = ?, description = ?
+                        WHERE id = ?
+                    """, (mrp, rating, reviews, badge, desc, existing[name]["id"])).close()
+                if image_url and not existing[name].get("image_url"):
+                    db.execute(
+                        "UPDATE products SET image_url = ? WHERE id = ?",
+                        (image_url, existing[name]["id"]),
+                    ).close()
 
 
 init_db()
@@ -305,359 +311,465 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ToyBox — Online Toy Store for Kids &amp; Collectors</title>
+  <title>ToyBox — Joyful, Safe &amp; Collectible Toys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --nav-dark: #131921;
-      --nav-sub: #232f3e;
-      --accent: #febd69;
-      --accent-hover: #f3a847;
-      --btn-yellow: #ffd814;
-      --btn-yellow-hover: #f7ca00;
-      --btn-orange: #ffa41c;
-      --btn-orange-hover: #fa8900;
-      --deal-red: #cc0c39;
-      --link-blue: #007185;
-      --bg: #e3e6e6;
-      --text: #0f1111;
-      --muted: #565959;
+      --indigo: #1e1b4b;
+      --indigo-soft: #312e81;
+      --coral: #ff5a1f;
+      --coral-hover: #e64912;
+      --gold: #fbbf24;
+      --teal: #0d9488;
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand-word { font-family: "Fredoka", "Plus Jakarta Sans", sans-serif; }
 
-    /* Top Amazon-style Navbar */
-    .top-nav {
-      background: var(--nav-dark); color: #fff; padding: 0.55rem 3%;
-      display: flex; align-items: center; gap: 0.9rem; position: sticky; top: 0; z-index: 30; flex-wrap: wrap;
+    /* Top Promo Ribbon */
+    .promo-strip {
+      background: linear-gradient(90deg, #1e1b4b 0%, #4338ca 50%, #ff5a1f 100%);
+      color: #fff; text-align: center; padding: 0.48rem 1rem;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.2px;
+    }
+    .promo-strip span { color: #fde047; font-weight: 800; }
+
+    /* Glass Sticky Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 0.8rem 4%; display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; position: sticky; top: 0; z-index: 30; flex-wrap: wrap;
     }
     .brand {
-      display: flex; align-items: baseline; gap: 0.2rem; text-decoration: none; color: #fff;
-      padding: 0.3rem 0.5rem; border: 1px solid transparent; border-radius: 3px; cursor: pointer;
+      display: flex; align-items: center; gap: 0.5rem; cursor: pointer; text-decoration: none;
     }
-    .brand:hover { border-color: #fff; }
-    .brand-name { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.5px; }
-    .brand-in { font-size: 0.85rem; color: var(--accent); font-weight: 700; }
-    .deliver-to {
-      display: flex; flex-direction: column; font-size: 0.72rem; color: #ccc;
-      padding: 0.25rem 0.45rem; line-height: 1.2;
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #ff5a1f, #fbbf24);
+      display: grid; place-items: center; font-size: 1.35rem;
+      box-shadow: 0 6px 14px rgba(255, 90, 31, 0.28);
     }
-    .deliver-to strong { font-size: 0.84rem; color: #fff; }
+    .brand-word { font-size: 1.55rem; font-weight: 700; color: var(--indigo); letter-spacing: -0.4px; }
+    .brand-word span { color: var(--coral); }
 
-    .search-bar {
-      flex: 1; min-width: 240px; display: flex; height: 40px;
-      border-radius: 6px; overflow: hidden; background: #fff;
-      box-shadow: 0 0 0 2px transparent; transition: box-shadow 0.15s;
+    .search-wrap {
+      flex: 1; min-width: 220px; max-width: 520px; position: relative; display: flex; align-items: center;
     }
-    .search-bar:focus-within { box-shadow: 0 0 0 3px #ff9900; }
-    .search-cat {
-      background: #e6e6e6; border: none; border-right: 1px solid #cdcdcd;
-      padding: 0 0.65rem; font-size: 0.82rem; color: #333; cursor: pointer; max-width: 135px;
+    .search-wrap input {
+      width: 100%; height: 44px; padding: 0 3rem 0 1.15rem;
+      border-radius: 999px; border: 2px solid #e2e8f0; background: #f8fafc;
+      font-size: 0.92rem; color: var(--ink); outline: none; transition: all 0.2s;
     }
-    .search-bar input {
-      flex: 1; border: none; padding: 0 0.85rem; font-size: 0.94rem; outline: none; color: #111;
+    .search-wrap input:focus {
+      background: #fff; border-color: var(--coral); box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.12);
     }
-    .search-submit {
-      background: var(--accent); border: none; padding: 0 1rem; cursor: pointer;
-      font-size: 1.05rem; font-weight: 700; color: #111;
-    }
-    .search-submit:hover { background: var(--accent-hover); }
-
-    .nav-right { display: flex; align-items: center; gap: 0.4rem; }
-    .nav-tile {
-      background: transparent; color: #fff; border: 1px solid transparent; border-radius: 3px;
-      padding: 0.32rem 0.6rem; cursor: pointer; text-align: left; display: flex; flex-direction: column; line-height: 1.15;
-    }
-    .nav-tile:hover { border-color: #fff; }
-    .nav-tile small { font-size: 0.72rem; color: #d1d5db; }
-    .nav-tile strong { font-size: 0.86rem; font-weight: 700; }
-    .cart-tile {
-      display: flex; align-items: center; gap: 0.4rem; background: transparent; color: #fff;
-      border: 1px solid transparent; border-radius: 3px; padding: 0.35rem 0.65rem; cursor: pointer;
-    }
-    .cart-tile:hover { border-color: #fff; }
-    .cart-badge-wrap { position: relative; font-size: 1.45rem; line-height: 1; }
-    .cart-count {
-      position: absolute; top: -6px; right: -8px; background: #f08804; color: #111;
-      font-size: 0.75rem; font-weight: 800; min-width: 20px; height: 20px;
-      border-radius: 999px; display: grid; place-items: center; padding: 0 4px;
+    .search-btn {
+      position: absolute; right: 5px; width: 34px; height: 34px; border-radius: 999px;
+      border: none; background: var(--indigo); color: #fff; cursor: pointer; font-size: 0.95rem;
     }
 
-    /* Sub Navbar */
-    .sub-nav {
-      background: var(--nav-sub); color: #fff; padding: 0.42rem 3%;
-      display: flex; align-items: center; gap: 0.35rem; overflow-x: auto; scrollbar-width: none;
+    .nav-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .nav-pill {
+      background: #f1f5f9; color: var(--ink); border: 1px solid #e2e8f0;
+      padding: 0.55rem 0.95rem; border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.15s;
     }
-    .sub-nav::-webkit-scrollbar { display: none; }
-    .sub-link {
-      background: transparent; color: #fff; border: 1px solid transparent; border-radius: 3px;
-      padding: 0.32rem 0.68rem; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+    .nav-pill:hover { background: #e2e8f0; transform: translateY(-1px); }
+    .nav-pill.orders-pill { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .cart-pill {
+      background: var(--coral); color: #fff; border: none; padding: 0.58rem 1.15rem;
+      border-radius: 999px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      box-shadow: 0 6px 16px rgba(255, 90, 31, 0.3); transition: all 0.15s;
     }
-    .sub-link:hover { border-color: #fff; }
-    .sub-link.active { background: rgba(255,255,255,0.14); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .cart-pill:hover { background: var(--coral-hover); transform: translateY(-1px); }
+    .count-dot {
+      background: #fff; color: var(--coral); min-width: 22px; height: 22px;
+      border-radius: 999px; display: grid; place-items: center; font-size: 0.76rem; font-weight: 800; padding: 0 5px;
+    }
 
-    /* Hero Banner */
-    .hero-wrap {
-      background: linear-gradient(120deg, #0f172a 0%, #1e3a5f 55%, #b45309 100%);
-      color: #fff; padding: 2.2rem 4% 4.5rem; position: relative;
+    /* Vibrant Split Hero */
+    .hero {
+      background: radial-gradient(circle at 12% 20%, #312e81 0%, #1e1b4b 48%, #0f172a 100%);
+      color: #fff; padding: 2.8rem 4% 3.4rem; position: relative; overflow: hidden;
     }
-    .hero-inner {
-      max-width: 1380px; margin: 0 auto; display: flex; align-items: center;
-      justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 999px; filter: blur(70px); opacity: 0.32; pointer-events: none;
     }
-    .hero-copy { max-width: 660px; }
-    .hero-eyebrow {
-      display: inline-block; background: var(--deal-red); color: #fff; font-size: 0.75rem;
-      font-weight: 800; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.5px;
-      text-transform: uppercase; margin-bottom: 0.7rem;
-    }
-    .hero-copy h1 { font-size: clamp(1.65rem, 3.2vw, 2.55rem); line-height: 1.15; margin-bottom: 0.65rem; }
-    .hero-copy p { color: #e2e8f0; font-size: 0.98rem; line-height: 1.5; margin-bottom: 1.1rem; }
-    .hero-perks { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; font-size: 0.84rem; color: #fde68a; font-weight: 600; }
-    .hero-cta-box {
-      background: rgba(255,255,255,0.1); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 1.1rem 1.4rem;
-      min-width: 240px; text-align: center;
-    }
-    .hero-cta-box .big-off { font-size: 2rem; font-weight: 900; color: var(--accent); }
-    .hero-cta-box p { font-size: 0.85rem; color: #f8fafc; margin: 0.3rem 0 0.8rem; }
-    .hero-cta-btn {
-      background: var(--btn-yellow); color: #111; border: none; padding: 0.55rem 1.1rem;
-      border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
-    }
-    .hero-cta-btn:hover { background: var(--btn-yellow-hover); }
+    .hero::before { width: 340px; height: 340px; background: #ff5a1f; top: -80px; right: 12%; }
+    .hero::after { width: 280px; height: 280px; background: #38bdf8; bottom: -90px; left: 5%; }
 
-    /* Overlapping Category Cards */
-    .main-container { max-width: 1420px; width: 100%; margin: -2.9rem auto 2.5rem; padding: 0 3%; position: relative; z-index: 5; flex: 1; }
-    .cat-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 1rem; margin-bottom: 1.4rem;
+    .hero-grid {
+      max-width: 1320px; margin: 0 auto; position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.2rem; align-items: center;
     }
-    .cat-card {
-      background: #fff; border-radius: 8px; padding: 1rem 1.1rem;
-      box-shadow: 0 2px 8px rgba(15,17,17,0.08); cursor: pointer;
-      display: flex; align-items: center; gap: 0.85rem; border: 2px solid transparent; transition: all 0.15s;
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.36rem 0.85rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      color: #fde047; margin-bottom: 1rem;
     }
-    .cat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,17,17,0.12); }
-    .cat-card.active { border-color: #f08804; background: #fffbeb; }
-    .cat-icon {
-      width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center;
-      font-size: 1.7rem; background: #f3f4f6; flex-shrink: 0;
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.35rem); line-height: 1.08; margin-bottom: 0.9rem; font-weight: 700;
     }
-    .cat-card h3 { font-size: 0.94rem; margin-bottom: 0.15rem; }
-    .cat-card span { font-size: 0.78rem; color: var(--link-blue); font-weight: 600; }
+    .hero h1 span {
+      background: linear-gradient(90deg, #fbbf24, #ff7a45);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-desc { color: #cbd5e1; font-size: 1.02rem; line-height: 1.6; max-width: 540px; margin-bottom: 1.35rem; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1.5rem; }
+    .btn-hero-primary {
+      background: linear-gradient(135deg, #ff5a1f, #f97316); color: #fff; border: none;
+      padding: 0.85rem 1.65rem; border-radius: 999px; font-weight: 800; font-size: 0.95rem;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(255, 90, 31, 0.38); transition: transform 0.15s;
+    }
+    .btn-hero-primary:hover { transform: translateY(-2px); }
+    .btn-hero-ghost {
+      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+      padding: 0.83rem 1.4rem; border-radius: 999px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    }
+    .btn-hero-ghost:hover { background: rgba(255,255,255,0.18); }
 
-    /* Toolbar */
-    .toolbar {
-      background: #fff; border-radius: 8px; padding: 0.75rem 1.1rem; margin-bottom: 1.2rem;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;
-      box-shadow: 0 1px 4px rgba(15,17,17,0.07);
+    .countdown-pill {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 0.55rem 1rem; border-radius: 14px; font-size: 0.84rem;
     }
-    .results-text { font-size: 0.9rem; color: var(--text); }
-    .results-text strong { color: #c45500; }
-    .toolbar-controls { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
-    .age-pills { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-    .age-pill {
-      padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid #d5d9d9;
-      background: #f7fafa; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: #0f1111;
+    .timer-digits { font-family: monospace; font-size: 1rem; font-weight: 800; color: #fde047; letter-spacing: 0.5px; }
+
+    /* Hero Interactive Showcase Cards */
+    .hero-showcase { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+    .spot-card {
+      background: rgba(255, 255, 255, 0.96); color: var(--ink); border-radius: 18px;
+      padding: 0.85rem; cursor: pointer; box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s; display: flex; flex-direction: column; gap: 0.45rem;
     }
-    .age-pill.active { background: #232f3e; color: #fff; border-color: #232f3e; }
+    .spot-card:hover { transform: translateY(-4px); }
+    .spot-card.featured { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 1rem; }
+    .spot-media {
+      height: 112px; border-radius: 12px; display: grid; place-items: center;
+      overflow: hidden; background: #f8fafc; padding: 0.4rem;
+    }
+    .spot-card.featured .spot-media { width: 135px; height: 115px; flex-shrink: 0; }
+    .spot-media img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+    .spot-emoji { font-size: 3.1rem; }
+    .spot-badge {
+      display: inline-block; width: fit-content; background: #fff1f2; color: #e11d48;
+      font-size: 0.68rem; font-weight: 800; padding: 0.16rem 0.5rem; border-radius: 999px;
+    }
+    .spot-name { font-size: 0.86rem; font-weight: 800; line-height: 1.25; }
+    .spot-price { font-size: 0.98rem; font-weight: 800; color: var(--coral); }
+    .spot-price s { font-size: 0.76rem; color: var(--muted); font-weight: 500; margin-left: 4px; }
+
+    /* Trust Strip */
+    .trust-strip {
+      max-width: 1320px; width: 92%; margin: -1.5rem auto 2rem; position: relative; z-index: 6;
+      background: #fff; border-radius: 18px; padding: 1.05rem 1.4rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); border: 1px solid #f1f5f9;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem;
+    }
+    .trust-item { display: flex; align-items: center; gap: 0.75rem; }
+    .trust-ico {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 1.3rem; background: #eef2ff; flex-shrink: 0;
+    }
+    .trust-item strong { display: block; font-size: 0.88rem; color: var(--ink); }
+    .trust-item span { font-size: 0.76rem; color: var(--muted); }
+
+    /* Main Container */
+    .container { max-width: 1320px; width: 92%; margin: 0 auto 3rem; flex: 1; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+      gap: 0.8rem; margin-bottom: 1rem;
+    }
+    .section-head h2 { font-size: 1.55rem; color: var(--indigo); }
+    .section-head p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Colorful Shop By Age Cards */
+    .age-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem; margin-bottom: 2.2rem;
+    }
+    .age-card {
+      border-radius: 18px; padding: 1.15rem 1.25rem; color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); transition: transform 0.18s, box-shadow 0.18s;
+      border: 3px solid transparent;
+    }
+    .age-card:hover { transform: translateY(-3px); box-shadow: 0 14px 26px rgba(15, 23, 42, 0.15); }
+    .age-card.active { border-color: #0f172a; transform: translateY(-2px); }
+    .age-all { background: linear-gradient(135deg, #334155, #0f172a); }
+    .age-03 { background: linear-gradient(135deg, #ec4899, #f97316); }
+    .age-47 { background: linear-gradient(135deg, #0ea5e9, #6366f1); }
+    .age-8p { background: linear-gradient(135deg, #10b981, #0d9488); }
+    .age-card h3 { font-size: 1.12rem; margin-bottom: 0.18rem; }
+    .age-card span { font-size: 0.8rem; opacity: 0.92; }
+    .age-card-emoji { font-size: 2.3rem; }
+
+    /* Category Pills + Sort Bar */
+    .filter-bar {
+      background: #fff; border-radius: 16px; padding: 0.85rem 1rem; margin-bottom: 1.35rem;
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.8rem;
+    }
+    .cat-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .cat-pill {
+      border: 1px solid #e2e8f0; background: #f8fafc; color: #334155;
+      padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .cat-pill:hover { border-color: var(--coral); color: var(--coral); }
+    .cat-pill.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .sort-wrap { display: flex; align-items: center; gap: 0.65rem; }
+    .result-count { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
     .sort-select {
-      padding: 0.4rem 0.7rem; border-radius: 8px; border: 1px solid #d5d9d9;
-      background: #f0f2f2; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      padding: 0.48rem 0.8rem; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #fff; font-size: 0.84rem; font-weight: 700; color: var(--ink); cursor: pointer;
     }
 
-    /* Product Grid */
+    /* Premium Product Grid */
     .product-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 1.15rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.35rem;
     }
     .p-card {
-      background: #fff; border-radius: 8px; overflow: hidden;
-      border: 1px solid #e5e7eb; display: flex; flex-direction: column;
-      transition: box-shadow 0.18s, transform 0.18s; position: relative;
+      background: #fff; border-radius: 20px; overflow: hidden;
+      border: 1px solid #eceff4; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      display: flex; flex-direction: column; position: relative;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .p-card:hover { box-shadow: 0 8px 24px rgba(15,17,17,0.12); transform: translateY(-2px); }
+    .p-card:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(15, 23, 42, 0.11); }
 
-    .p-ribbon {
-      position: absolute; top: 10px; left: 10px; z-index: 2;
-      font-size: 0.72rem; font-weight: 800; padding: 0.22rem 0.55rem; border-radius: 4px;
-      letter-spacing: 0.2px;
+    .p-top-tags {
+      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 3;
+      display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
     }
-    .ribbon-best { background: #e47911; color: #fff; }
-    .ribbon-deal { background: var(--deal-red); color: #fff; }
-    .ribbon-choice { background: #232f3e; color: #fff; }
-    .ribbon-new { background: #007185; color: #fff; }
+    .p-ribbon {
+      font-size: 0.7rem; font-weight: 800; padding: 0.28rem 0.65rem; border-radius: 999px;
+      letter-spacing: 0.3px; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .ribbon-best { background: #1e1b4b; color: #fde047; }
+    .ribbon-deal { background: #e11d48; color: #fff; }
+    .ribbon-choice { background: #0d9488; color: #fff; }
+    .ribbon-new { background: #2563eb; color: #fff; }
+
+    .wish-btn {
+      pointer-events: auto; width: 34px; height: 34px; border-radius: 999px;
+      border: none; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px);
+      cursor: pointer; font-size: 1rem; display: grid; place-items: center;
+      box-shadow: 0 4px 10px rgba(15,23,42,0.12); transition: transform 0.15s;
+    }
+    .wish-btn:hover { transform: scale(1.12); }
 
     .p-media {
-      height: 195px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      position: relative; cursor: pointer; overflow: hidden; padding: 1rem;
+      height: 235px; position: relative; cursor: pointer; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
     }
-    .p-media img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.2s; }
-    .p-card:hover .p-media img { transform: scale(1.05); }
+    .p-media img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease;
+    }
+    .p-card:hover .p-media img { transform: scale(1.06); }
+    .p-pedestal {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.4rem;
+    }
     .p-emoji-art {
-      font-size: 4.4rem; filter: drop-shadow(0 10px 12px rgba(15,23,42,0.18));
-      transition: transform 0.2s; line-height: 1;
+      font-size: 4.8rem; line-height: 1; transition: transform 0.25s ease;
+      filter: drop-shadow(0 12px 14px rgba(15,23,42,0.16));
     }
-    .p-card:hover .p-emoji-art { transform: scale(1.08); }
+    .p-card:hover .p-emoji-art { transform: translateY(-6px) scale(1.07); }
+    .p-shadow { width: 76px; height: 12px; background: rgba(15, 23, 42, 0.12); border-radius: 999px; filter: blur(4px); }
+
     .p-age-chip {
-      position: absolute; bottom: 8px; right: 8px; background: rgba(255,255,255,0.92);
-      color: #334155; font-size: 0.7rem; font-weight: 700; padding: 0.18rem 0.5rem;
-      border-radius: 999px; border: 1px solid #e2e8f0;
+      position: absolute; bottom: 10px; left: 12px; background: rgba(15, 23, 42, 0.78);
+      color: #fff; font-size: 0.7rem; font-weight: 700; padding: 0.22rem 0.6rem; border-radius: 999px;
+    }
+    .p-disc-chip {
+      position: absolute; bottom: 10px; right: 12px; background: #fff;
+      color: #e11d48; font-size: 0.72rem; font-weight: 800; padding: 0.22rem 0.55rem;
+      border-radius: 999px; box-shadow: 0 3px 8px rgba(0,0,0,0.1);
     }
 
-    .theme-diecast { background: radial-gradient(circle at 50% 40%, #fff7ed 0%, #ffedd5 100%); }
-    .theme-rc { background: radial-gradient(circle at 50% 40%, #eff6ff 0%, #dbeafe 100%); }
-    .theme-stem { background: radial-gradient(circle at 50% 40%, #ecfeff 0%, #cffafe 100%); }
-    .theme-edu { background: radial-gradient(circle at 50% 40%, #f0fdf4 0%, #dcfce7 100%); }
-    .theme-plush { background: radial-gradient(circle at 50% 40%, #fdf2f8 0%, #fce7f3 100%); }
-    .theme-games { background: radial-gradient(circle at 50% 40%, #f5f3ff 0%, #ede9fe 100%); }
-    .theme-outdoor { background: radial-gradient(circle at 50% 40%, #fefce8 0%, #fef9c3 100%); }
+    .theme-diecast { background: radial-gradient(circle at 50% 35%, #fff7ed 0%, #fed7aa 100%); }
+    .theme-rc { background: radial-gradient(circle at 50% 35%, #eff6ff 0%, #bfdbfe 100%); }
+    .theme-stem { background: radial-gradient(circle at 50% 35%, #ecfeff 0%, #a5f3fc 100%); }
+    .theme-edu { background: radial-gradient(circle at 50% 35%, #f0fdf4 0%, #bbf7d0 100%); }
+    .theme-plush { background: radial-gradient(circle at 50% 35%, #fdf2f8 0%, #fbcfe8 100%); }
+    .theme-games { background: radial-gradient(circle at 50% 35%, #f5f3ff 0%, #ddd6fe 100%); }
+    .theme-outdoor { background: radial-gradient(circle at 50% 35%, #fefce8 0%, #fde68a 100%); }
 
-    .p-body { padding: 0.95rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.42rem; flex: 1; }
-    .p-cat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
+    .p-body { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+    .p-meta-top { display: flex; justify-content: space-between; align-items: center; }
+    .p-cat-label { font-size: 0.72rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; }
+    .p-rating-pill {
+      display: inline-flex; align-items: center; gap: 0.22rem;
+      background: #fef9c3; color: #854d0e; padding: 0.16rem 0.48rem;
+      border-radius: 6px; font-size: 0.74rem; font-weight: 800;
+    }
     .p-title {
-      font-size: 0.96rem; font-weight: 600; color: var(--text); line-height: 1.35; cursor: pointer;
+      font-size: 1rem; font-weight: 700; color: var(--ink); line-height: 1.35; cursor: pointer;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .p-title:hover { color: #c7511f; }
-    .p-rating { display: flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; }
-    .stars { color: #ffa41c; letter-spacing: 1px; font-size: 0.92rem; }
-    .rev-count { color: var(--link-blue); font-weight: 500; }
-
-    .p-price-row { display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.15rem; }
-    .discount-pct { color: var(--deal-red); font-size: 0.92rem; font-weight: 600; }
-    .price-main { font-size: 1.38rem; font-weight: 700; color: var(--text); }
-    .price-main sup { font-size: 0.76rem; font-weight: 600; }
-    .mrp-text { font-size: 0.78rem; color: var(--muted); }
-    .mrp-text s { margin-left: 2px; }
-
-    .assured-row { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
-    .assured-badge { color: #007185; font-weight: 800; }
-    .stock-ok { font-size: 0.78rem; color: #007600; font-weight: 600; }
-    .stock-low { font-size: 0.78rem; color: #b12704; font-weight: 700; }
-
-    .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: auto; padding-top: 0.55rem; }
-    .btn-add-amz {
-      background: var(--btn-yellow); border: 1px solid #fcd200; color: #0f1111;
-      padding: 0.52rem 0.5rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    .p-title:hover { color: var(--coral); }
+    .p-desc {
+      font-size: 0.81rem; color: var(--muted); line-height: 1.45;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .btn-add-amz:hover { background: var(--btn-yellow-hover); }
-    .btn-buy-amz {
-      background: var(--btn-orange); border: 1px solid #ff8f00; color: #0f1111;
-      padding: 0.52rem 0.5rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+
+    .p-price-row { display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.2rem; }
+    .price-main { font-size: 1.38rem; font-weight: 800; color: var(--indigo); }
+    .mrp-strike { font-size: 0.84rem; color: #94a3b8; text-decoration: line-through; }
+    .save-tag { font-size: 0.74rem; color: #15803d; background: #dcfce7; padding: 0.14rem 0.45rem; border-radius: 6px; font-weight: 700; }
+
+    .stock-line { font-size: 0.76rem; font-weight: 700; }
+    .stock-ok { color: #059669; }
+    .stock-low { color: #e11d48; }
+
+    .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: auto; padding-top: 0.55rem; }
+    .btn-add {
+      background: #f1f5f9; color: var(--indigo); border: 1.5px solid #cbd5e1;
+      padding: 0.6rem 0.5rem; border-radius: 12px; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; transition: all 0.15s;
     }
-    .btn-buy-amz:hover { background: var(--btn-orange-hover); }
-    .btn-add-amz:disabled, .btn-buy-amz:disabled { background: #e5e7eb; border-color: #d1d5db; color: #9ca3af; cursor: not-allowed; }
+    .btn-add:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .btn-buy {
+      background: linear-gradient(135deg, #ff5a1f, #f97316); color: #fff; border: none;
+      padding: 0.6rem 0.5rem; border-radius: 12px; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 5px 12px rgba(255, 90, 31, 0.25); transition: all 0.15s;
+    }
+    .btn-buy:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-add:disabled, .btn-buy:disabled { background: #e2e8f0; color: #94a3b8; border-color: #e2e8f0; box-shadow: none; cursor: not-allowed; }
+
+    /* Parent Reviews Section */
+    .reviews-section {
+      margin-top: 3rem; background: #fff; border-radius: 22px; padding: 2rem;
+      border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+    .review-card { background: #f8fafc; border-radius: 14px; padding: 1.1rem; border: 1px solid #e2e8f0; }
+    .review-stars { color: #f59e0b; font-size: 0.95rem; margin-bottom: 0.45rem; }
+    .review-card p { font-size: 0.86rem; color: #334155; line-height: 1.5; margin-bottom: 0.7rem; }
+    .review-author { font-size: 0.8rem; font-weight: 800; color: var(--indigo); }
 
     /* Footer */
-    .back-top {
-      background: #37475a; color: #fff; text-align: center; padding: 0.85rem;
-      font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; width: 100%;
+    .footer {
+      background: var(--indigo); color: #cbd5e1; padding: 2.6rem 4% 1.5rem; margin-top: 1rem;
     }
-    .back-top:hover { background: #485769; }
-    .footer-main {
-      background: var(--nav-sub); color: #ddd; padding: 2.2rem 5%;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem;
+    .footer-grid {
+      max-width: 1320px; margin: 0 auto 1.8rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.8rem;
     }
-    .footer-main h4 { color: #fff; font-size: 0.95rem; margin-bottom: 0.7rem; }
-    .footer-main p, .footer-main li { font-size: 0.83rem; color: #cbd5e1; list-style: none; margin-bottom: 0.4rem; line-height: 1.45; }
+    .footer h4 { color: #fff; font-family: "Fredoka", sans-serif; font-size: 1.08rem; margin-bottom: 0.75rem; }
+    .footer p, .footer li { font-size: 0.84rem; list-style: none; margin-bottom: 0.42rem; line-height: 1.5; }
     .footer-bottom {
-      background: var(--nav-dark); color: #9ca3af; text-align: center;
-      padding: 1rem 5%; font-size: 0.8rem;
+      max-width: 1320px; margin: 0 auto; padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.12); text-align: center; font-size: 0.8rem; color: #94a3b8;
     }
 
     /* Drawers & Modals */
     .overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(3px);
       display: flex; justify-content: flex-end; z-index: 40;
     }
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50;
     }
     .hidden { display: none !important; }
     .drawer {
       width: 100%; max-width: 440px; background: #fff; height: 100%;
-      padding: 1.4rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;
+      padding: 1.45rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;
     }
     .modal-box {
-      width: 100%; max-width: 440px; background: #fff; border-radius: 12px;
+      width: 100%; max-width: 450px; background: #fff; border-radius: 20px;
       padding: 1.5rem; box-shadow: 0 24px 48px rgba(0,0,0,0.28);
       max-height: 90vh; overflow-y: auto;
     }
-    .modal-box.wide { max-width: 680px; }
-    .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.7rem; margin-bottom: 0.3rem; }
-    .icon-btn { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #334155; line-height: 1; }
-    .free-ship-bar {
-      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
-      padding: 0.6rem 0.8rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+    .modal-box.wide { max-width: 700px; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.75rem; }
+    .icon-btn { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 999px; font-size: 1.35rem; cursor: pointer; color: #334155; display: grid; place-items: center; }
+
+    .gift-meter {
+      background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;
+      padding: 0.7rem 0.85rem; border-radius: 12px; font-size: 0.82rem; font-weight: 700;
     }
+    .gift-bar-bg { height: 7px; background: #dcfce7; border-radius: 999px; overflow: hidden; margin-top: 0.45rem; }
+    .gift-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #059669); transition: width 0.25s; }
+
     .cart-item {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 0.65rem 0; border-bottom: 1px solid #e2e8f0; gap: 0.5rem;
+      padding: 0.7rem 0; border-bottom: 1px solid #f1f5f9; gap: 0.5rem;
     }
     .qty-controls { display: flex; align-items: center; gap: 0.45rem; }
     .qty-controls button {
-      width: 28px; height: 28px; border-radius: 6px; border: 1px solid #cbd5e1;
-      background: #f8fafc; cursor: pointer; font-weight: 700;
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #f8fafc; cursor: pointer; font-weight: 800;
     }
-    .cart-summary { font-size: 1.18rem; text-align: right; }
+    .cart-summary { font-size: 1.18rem; text-align: right; color: var(--indigo); }
     .checkout-form, .auth-form { display: flex; flex-direction: column; gap: 0.7rem; }
     .checkout-form input, .checkout-form textarea, .checkout-form select,
     .auth-form input {
-      padding: 0.68rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.94rem;
+      padding: 0.72rem 0.85rem; border: 1.5px solid #e2e8f0; border-radius: 12px; font-size: 0.92rem; outline: none;
     }
-    .place-order-btn {
-      background: var(--btn-yellow); border: 1px solid #fcd200; color: #0f1111;
-      padding: 0.85rem; border-radius: 999px; font-weight: 700; font-size: 0.98rem; cursor: pointer;
+    .checkout-form input:focus, .checkout-form textarea:focus, .auth-form input:focus { border-color: var(--coral); }
+    .place-order-btn, .primary-btn {
+      background: linear-gradient(135deg, #ff5a1f, #f97316); color: #fff; border: none;
+      padding: 0.85rem 1rem; border-radius: 12px; font-weight: 800; font-size: 0.96rem; cursor: pointer; width: 100%;
     }
-    .place-order-btn:hover { background: var(--btn-yellow-hover); }
-    .primary-btn {
-      background: var(--btn-yellow); border: 1px solid #fcd200; color: #0f1111;
-      padding: 0.78rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; width: 100%;
-    }
-    .primary-btn:hover { background: var(--btn-yellow-hover); }
     .login-gate {
-      background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
+      background: #fff7ed; border: 1px solid #fed7aa; border-radius: 14px;
       padding: 1rem; text-align: center; display: flex; flex-direction: column; gap: 0.75rem;
     }
-    .login-gate p { font-size: 0.9rem; color: #92400e; }
+    .login-gate p { font-size: 0.88rem; color: #9a3412; font-weight: 600; }
     .order-message {
-      padding: 0.95rem; border-radius: 8px; background: #dcfce7; color: #166534;
-      font-weight: 600; display: flex; flex-direction: column; gap: 0.5rem;
+      padding: 1rem; border-radius: 12px; background: #dcfce7; color: #166534;
+      font-weight: 700; display: flex; flex-direction: column; gap: 0.5rem;
     }
     .sms-note { font-size: 0.84rem; font-weight: 500; color: #14532d; }
     .view-orders-btn {
-      background: #15803d; color: #fff; border: none; padding: 0.55rem 0.95rem;
-      border-radius: 6px; font-weight: 600; cursor: pointer; width: fit-content;
+      background: #15803d; color: #fff; border: none; padding: 0.55rem 1rem;
+      border-radius: 8px; font-weight: 700; cursor: pointer; width: fit-content;
     }
-    .tabs { display: flex; gap: 0.5rem; margin: 0.8rem 0 1rem; }
+    .tabs { display: flex; gap: 0.5rem; margin: 0.9rem 0 1rem; }
     .tab-btn {
-      flex: 1; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 8px;
+      flex: 1; padding: 0.62rem; border: 1.5px solid #e2e8f0; border-radius: 10px;
       background: #f8fafc; font-weight: 700; cursor: pointer; color: #475569;
     }
-    .tab-btn.active { background: var(--nav-dark); color: #fff; border-color: var(--nav-dark); }
+    .tab-btn.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
     .auth-error {
-      background: #fee2e2; color: #b91c1c; padding: 0.65rem; border-radius: 8px;
-      font-size: 0.88rem; margin-bottom: 0.75rem; font-weight: 600;
+      background: #fee2e2; color: #b91c1c; padding: 0.65rem 0.8rem; border-radius: 10px;
+      font-size: 0.86rem; margin-bottom: 0.75rem; font-weight: 700;
     }
 
-    /* Quick-View Product Detail Modal */
-    .detail-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.25rem; margin-top: 0.8rem; }
+    /* Quick View Modal */
+    .detail-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.3rem; margin-top: 1rem; }
     .detail-art {
-      border-radius: 10px; min-height: 220px; display: grid; place-items: center; padding: 1.2rem;
+      border-radius: 16px; min-height: 250px; display: grid; place-items: center; overflow: hidden;
     }
-    .detail-art img { max-width: 100%; max-height: 220px; object-fit: contain; }
-    .detail-info { display: flex; flex-direction: column; gap: 0.55rem; }
-    .detail-bullets { padding-left: 1.1rem; font-size: 0.86rem; color: #334155; display: flex; flex-direction: column; gap: 0.3rem; margin: 0.25rem 0; }
+    .detail-art img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-info { display: flex; flex-direction: column; gap: 0.6rem; }
+    .detail-bullets { padding-left: 1.1rem; font-size: 0.86rem; color: #334155; display: flex; flex-direction: column; gap: 0.35rem; margin: 0.2rem 0; }
 
-    /* My Orders Cards + Visual Tracker */
+    /* Orders + Visual 4-Step Tracker */
     .my-order-card {
-      border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem;
+      border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.05rem;
       margin-bottom: 0.95rem; background: #f8fafc; display: flex; flex-direction: column; gap: 0.65rem;
     }
     .my-order-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; }
-    .status-pill { padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .status-pill { padding: 0.24rem 0.7rem; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
     .status-Confirmed { background: #dbeafe; color: #1d4ed8; }
     .status-Packed { background: #ede9fe; color: #6d28d9; }
     .status-Shipped { background: #fef3c7; color: #b45309; }
@@ -666,11 +778,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
     .tracker {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem;
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.75rem 0.4rem;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.75rem 0.4rem;
     }
     .track-step {
       display: flex; flex-direction: column; align-items: center; text-align: center;
-      font-size: 0.75rem; color: #94a3b8; font-weight: 600; gap: 0.3rem;
+      font-size: 0.74rem; color: #94a3b8; font-weight: 700; gap: 0.3rem;
     }
     .track-dot {
       width: 26px; height: 26px; border-radius: 999px; background: #e2e8f0; color: #64748b;
@@ -679,219 +791,233 @@ HTML_PAGE = r"""<!DOCTYPE html>
     .track-step.done { color: #15803d; }
     .track-step.done .track-dot { background: #16a34a; color: #fff; }
     .track-step.current .track-dot { box-shadow: 0 0 0 4px #bbf7d0; }
-    .cancelled-banner {
-      background: #fee2e2; color: #b91c1c; padding: 0.6rem 0.8rem;
-      border-radius: 8px; font-size: 0.88rem; font-weight: 700;
-    }
+    .cancelled-banner { background: #fee2e2; color: #b91c1c; padding: 0.6rem 0.8rem; border-radius: 10px; font-size: 0.86rem; font-weight: 700; }
     .courier-box {
-      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
-      padding: 0.7rem 0.85rem; font-size: 0.88rem; color: #1e3a8a;
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px;
+      padding: 0.7rem 0.85rem; font-size: 0.86rem; color: #1e3a8a;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
     }
-    .track-ext-btn {
-      background: #2563eb; color: #fff; text-decoration: none; padding: 0.45rem 0.85rem;
-      border-radius: 6px; font-weight: 700; font-size: 0.82rem; display: inline-block;
-    }
-    .my-order-items {
-      background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;
-      padding: 0.65rem 0.8rem; font-size: 0.9rem;
-    }
-    .my-order-meta { font-size: 0.86rem; color: #475569; line-height: 1.45; }
+    .track-ext-btn { background: #2563eb; color: #fff; text-decoration: none; padding: 0.45rem 0.85rem; border-radius: 8px; font-weight: 700; font-size: 0.8rem; }
+    .my-order-items { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.65rem 0.85rem; font-size: 0.88rem; }
+    .my-order-meta { font-size: 0.84rem; color: #475569; line-height: 1.5; }
 
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #131921; color: #fff; padding: 0.7rem 1.25rem; border-radius: 999px;
-      font-size: 0.88rem; font-weight: 600; z-index: 60; box-shadow: 0 10px 25px rgba(0,0,0,0.28);
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: var(--indigo); color: #fff; padding: 0.75rem 1.35rem; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 700; z-index: 60; box-shadow: 0 12px 28px rgba(15,23,42,0.3);
     }
 
-    @media (max-width: 720px) {
-      .deliver-to { display: none; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
       .detail-grid { grid-template-columns: 1fr; }
-      .hero-wrap { padding-bottom: 3.6rem; }
-      .search-bar { order: 3; width: 100%; flex-basis: 100%; }
+    }
+    @media (max-width: 640px) {
+      .search-wrap { order: 3; max-width: 100%; flex-basis: 100%; }
+      .spot-card.featured { flex-direction: column; align-items: stretch; }
+      .spot-card.featured .spot-media { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <!-- Top Amazon-Style Header -->
-  <header class="top-nav">
+  <div class="promo-strip">
+    🎉 <span>FESTIVAL SALE:</span> Up to 42% OFF Bestsellers • 🎁 FREE Gift Wrap on orders ₹999+ • 🚚 Free Delivery Across India
+  </div>
+
+  <header class="navbar">
     <div class="brand" id="brandHomeBtn">
-      <span class="brand-name">ToyBox</span><span class="brand-in">store</span>
+      <div class="brand-icon">🧸</div>
+      <div class="brand-word">Toy<span>Box</span></div>
     </div>
 
-    <div class="deliver-to">
-      <span>Delivering across</span>
-      <strong>📍 India</strong>
-    </div>
-
-    <form class="search-bar" id="searchForm">
-      <select class="search-cat" id="searchCategory">
-        <option value="all">All Toys</option>
-        <option value="Die-Cast">Die-Cast</option>
-        <option value="RC Toys">RC Toys</option>
-        <option value="STEM">STEM Kits</option>
-        <option value="Educational">Educational</option>
-        <option value="Plush">Plushies</option>
-        <option value="Board Games">Board Games</option>
-        <option value="Outdoor">Outdoor</option>
-      </select>
-      <input type="text" id="searchInput" placeholder="Search ToyBox — die-cast cars, RC trucks, drones, STEM..." />
-      <button type="submit" class="search-submit" aria-label="Search">🔍</button>
+    <form class="search-wrap" id="searchForm">
+      <input type="text" id="searchInput" placeholder="Search supercars, RC monster trucks, STEM kits, plushies..." />
+      <button type="submit" class="search-btn" aria-label="Search">🔍</button>
     </form>
 
-    <div class="nav-right">
-      <button class="nav-tile" id="openAuthBtn">
-        <small>Hello, sign in</small>
-        <strong>Account &amp; Login</strong>
-      </button>
-
-      <button class="nav-tile hidden" id="openOrdersBtn">
-        <small id="navUserGreet">Returns</small>
-        <strong>&amp; My Orders</strong>
-      </button>
-
-      <button class="nav-tile hidden" id="logoutBtn">
-        <small>Signed in</small>
-        <strong>Logout</strong>
-      </button>
-
-      <button class="cart-tile" id="openCartBtn">
-        <span class="cart-badge-wrap">🛒<span class="cart-count" id="cartCount">0</span></span>
-        <strong style="font-size:0.88rem;">Cart</strong>
-      </button>
+    <div class="nav-actions">
+      <button class="nav-pill" id="openWishBtn">❤️ <span id="wishCount">0</span></button>
+      <button class="nav-pill" id="openAuthBtn">👤 Login / Sign Up</button>
+      <button class="nav-pill orders-pill hidden" id="openOrdersBtn">📦 <span id="navUserGreet">My Orders</span></button>
+      <button class="nav-pill hidden" id="logoutBtn">Logout</button>
+      <button class="cart-pill" id="openCartBtn">🛒 Cart <span class="count-dot" id="cartCount">0</span></button>
     </div>
   </header>
 
-  <!-- Sub-Navigation Bar -->
-  <nav class="sub-nav">
-    <button class="sub-link active" data-cat="all">☰ All Toys</button>
-    <button class="sub-link" data-cat="deals">🔥 Today's Deals</button>
-    <button class="sub-link" data-cat="Die-Cast">🏎️ Die-Cast Cars</button>
-    <button class="sub-link" data-cat="RC Toys">🚙 RC &amp; Drones</button>
-    <button class="sub-link" data-cat="STEM">🤖 STEM &amp; Science</button>
-    <button class="sub-link" data-cat="Educational">🧱 Montessori &amp; Art</button>
-    <button class="sub-link" data-cat="Plush">🧸 Plushies</button>
-    <button class="sub-link" data-cat="Board Games">♟️ Board Games</button>
-    <button class="sub-link" data-cat="Outdoor">🚀 Play Tents</button>
-  </nav>
-
-  <!-- Hero Banner -->
-  <section class="hero-wrap">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <span class="hero-eyebrow">Great ToyBox Festival</span>
-        <h1>Top-Rated Collectibles, RC Racers &amp; STEM Kits</h1>
-        <p>Handpicked, BIS-certified toys for every age group—from 1:64 alloy die-cast supercars to solar robotics and cuddly plushies.</p>
-        <div class="hero-perks">
-          <span>✓ FREE Delivery Pan-India</span>
-          <span>✓ Cash on Delivery &amp; UPI</span>
-          <span>✓ 100% Genuine &amp; BIS Safe</span>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag">✨ India's Favorite Online Toy Destination</div>
+        <h1>Toys That Spark <span>Big Smiles</span> &amp; Bigger Imaginations.</h1>
+        <p class="hero-desc">
+          Explore BIS-certified die-cast supercars, high-speed 4WD RC trucks, solar STEM kits, and Montessori classics—packed with care and delivered fast across India.
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn-hero-primary" id="heroShopBtn">Explore All Toys →</button>
+          <button class="btn-hero-ghost" id="heroDealsBtn">🔥 Today's Flash Deals</button>
+        </div>
+        <div class="countdown-pill">
+          <span>⚡ Flash Deals End In:</span>
+          <span class="timer-digits" id="dealTimer">04h : 38m : 12s</span>
         </div>
       </div>
-      <div class="hero-cta-box">
-        <div class="big-off">UP TO 42% OFF</div>
-        <p>Limited-time deals on Bestsellers</p>
-        <button class="hero-cta-btn" id="heroDealsBtn">Shop Today's Deals</button>
-      </div>
+
+      <div class="hero-showcase" id="heroShowcase"></div>
     </div>
   </section>
 
-  <!-- Main Content -->
-  <main class="main-container">
-    <!-- Category Showcase Cards -->
-    <div class="cat-strip">
-      <div class="cat-card" data-cat-card="Die-Cast">
-        <div class="cat-icon">🏎️</div>
-        <div><h3>Die-Cast Cars</h3><span>Shop collectibles →</span></div>
+  <!-- Trust Badges -->
+  <section class="trust-strip">
+    <div class="trust-item">
+      <div class="trust-ico">🛡️</div>
+      <div><strong>100% BIS Safe</strong><span>Non-toxic child-tested materials</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-ico">🚚</div>
+      <div><strong>Free Pan-India Shipping</strong><span>Live tracking in My Orders</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-ico">💳</div>
+      <div><strong>Cash on Delivery &amp; UPI</strong><span>Pay safely your way</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-ico">🎁</div>
+      <div><strong>Free Gift Wrapping</strong><span>Unlocked on orders ₹999+</span></div>
+    </div>
+  </section>
+
+  <main class="container" id="catalogSection">
+    <!-- Shop by Age -->
+    <div class="section-head">
+      <div>
+        <h2>Shop by Age Group</h2>
+        <p>Find age-appropriate toys tailored to your child's stage.</p>
       </div>
-      <div class="cat-card" data-cat-card="RC Toys">
-        <div class="cat-icon">🚙</div>
-        <div><h3>RC &amp; Drones</h3><span>High-speed fun →</span></div>
+    </div>
+    <div class="age-grid">
+      <div class="age-card age-all active" data-age="all">
+        <div><h3>All Ages</h3><span>Full 18-toy collection</span></div>
+        <div class="age-card-emoji">✨</div>
       </div>
-      <div class="cat-card" data-cat-card="STEM">
-        <div class="cat-icon">🤖</div>
-        <div><h3>STEM &amp; Robotics</h3><span>Build &amp; learn →</span></div>
+      <div class="age-card age-03" data-age="0-3">
+        <div><h3>0–3 Years</h3><span>Montessori, plush &amp; walkers</span></div>
+        <div class="age-card-emoji">🧸</div>
       </div>
-      <div class="cat-card" data-cat-card="Educational">
-        <div class="cat-icon">🧱</div>
-        <div><h3>Educational</h3><span>Blocks &amp; art →</span></div>
+      <div class="age-card age-47" data-age="4-7">
+        <div><h3>4–7 Years</h3><span>Die-cast cars, tiles &amp; art</span></div>
+        <div class="age-card-emoji">🏎️</div>
       </div>
-      <div class="cat-card" data-cat-card="Board Games">
-        <div class="cat-icon">♟️</div>
-        <div><h3>Games &amp; Cubes</h3><span>Family classics →</span></div>
+      <div class="age-card age-8p" data-age="8+">
+        <div><h3>8+ Years</h3><span>RC trucks, drones &amp; STEM</span></div>
+        <div class="age-card-emoji">🤖</div>
       </div>
     </div>
 
-    <!-- Filter & Sort Toolbar -->
-    <div class="toolbar">
-      <div class="results-text" id="resultsText">Loading catalog...</div>
-      <div class="toolbar-controls">
-        <div class="age-pills">
-          <button class="age-pill active" data-age="all">All Ages</button>
-          <button class="age-pill" data-age="0-3">0–3 Yrs</button>
-          <button class="age-pill" data-age="4-7">4–7 Yrs</button>
-          <button class="age-pill" data-age="8+">8+ Yrs</button>
-        </div>
+    <!-- Category & Sort Bar -->
+    <div class="filter-bar">
+      <div class="cat-pills">
+        <button class="cat-pill active" data-cat="all">All Toys</button>
+        <button class="cat-pill" data-cat="deals">🔥 Flash Deals</button>
+        <button class="cat-pill" data-cat="Die-Cast">🏎️ Die-Cast</button>
+        <button class="cat-pill" data-cat="RC Toys">🚙 RC &amp; Drones</button>
+        <button class="cat-pill" data-cat="STEM">🤖 STEM</button>
+        <button class="cat-pill" data-cat="Educational">🧱 Educational</button>
+        <button class="cat-pill" data-cat="Plush">🧸 Plush</button>
+        <button class="cat-pill" data-cat="Board Games">♟️ Games</button>
+        <button class="cat-pill" data-cat="Outdoor">🚀 Outdoor</button>
+      </div>
+      <div class="sort-wrap">
+        <span class="result-count" id="resultsText">Loading...</span>
         <select class="sort-select" id="sortSelect">
-          <option value="featured">Sort by: Featured</option>
+          <option value="featured">Featured</option>
           <option value="price_asc">Price: Low to High</option>
           <option value="price_desc">Price: High to Low</option>
-          <option value="rating">Avg. Customer Review</option>
-          <option value="discount">Biggest Discount</option>
+          <option value="rating">Top Rated</option>
+          <option value="discount">Biggest Savings</option>
         </select>
       </div>
     </div>
 
     <!-- Product Grid -->
     <div id="productGrid" class="product-grid"></div>
+
+    <!-- Parent Reviews -->
+    <section class="reviews-section">
+      <div class="section-head" style="margin-bottom:0;">
+        <div>
+          <h2>Loved by Parents &amp; Kids Across India</h2>
+          <p>4.8 ★ average rating across verified orders.</p>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Ordered the Solar Robotics kit for my 9-year-old's birthday—zero batteries needed and he spent the whole weekend building all 6 models!"</p>
+          <div class="review-author">— Priya M., Bengaluru • Verified Buyer</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"The 1:64 alloy supercar feels heavy and super detailed for ₹299. Delivery tracking inside My Orders was smooth and accurate."</p>
+          <div class="review-author">— Rahul S., Kolkata • Verified Buyer</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Wood finish on the Montessori rainbow stacker is completely smooth with no sharp edges. Safe for my toddler and looks gorgeous."</p>
+          <div class="review-author">— Ananya D., Mumbai • Verified Buyer</div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <button class="back-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to top</button>
-  <footer class="footer-main">
-    <div>
-      <h4>ToyBox Store</h4>
-      <p>Your trusted online destination for safe, durable, and inspiring toys delivered across India.</p>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>🧸 ToyBox</h4>
+        <p>Handpicked, BIS-certified toys, collectibles, and STEM kits crafted to spark joy and curiosity for kids across India.</p>
+      </div>
+      <div>
+        <h4>Popular Categories</h4>
+        <ul>
+          <li>Alloy Die-Cast Supercars</li>
+          <li>4WD RC Monster Trucks &amp; Drones</li>
+          <li>Solar Robotics &amp; STEM Labs</li>
+          <li>Wooden Montessori &amp; Plushies</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Why Shop With Us</h4>
+        <ul>
+          <li>Free Pan-India Delivery</li>
+          <li>Cash on Delivery &amp; UPI Accepted</li>
+          <li>Live Order Progress in My Orders</li>
+          <li>Free Gift Wrapping on Orders ₹999+</li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h4>Shop by Category</h4>
-      <ul>
-        <li>Die-Cast Collectible Cars</li>
-        <li>Remote Control &amp; Drones</li>
-        <li>STEM &amp; Solar Robotics</li>
-        <li>Montessori &amp; Plush Toys</li>
-      </ul>
-    </div>
-    <div>
-      <h4>Customer Promise</h4>
-      <ul>
-        <li>BIS Safety Certified Products</li>
-        <li>Free Pan-India Shipping</li>
-        <li>Live Tracking in My Orders</li>
-        <li>Cash on Delivery &amp; UPI</li>
-      </ul>
-    </div>
+    <div class="footer-bottom">© 2026 ToyBox Store — Made with ❤️ for Little Explorers</div>
   </footer>
-  <div class="footer-bottom">© 2026 ToyBox Store — All Rights Reserved</div>
 
   <!-- Cart Drawer -->
   <div id="cartOverlay" class="overlay hidden">
     <div class="drawer">
       <div class="drawer-header">
-        <h2>Shopping Cart</h2>
+        <h2>🛒 Your Cart</h2>
         <button id="closeCartBtn" class="icon-btn">&times;</button>
       </div>
-      <div class="free-ship-bar">✓ Your order qualifies for FREE Pan-India Delivery!</div>
-      <div id="cartItems" class="cart-items"></div>
+      <div class="gift-meter" id="giftMeter">
+        <span id="giftMeterText">Add ₹999 more to unlock FREE Gift Wrapping!</span>
+        <div class="gift-bar-bg"><div class="gift-bar-fill" id="giftBarFill" style="width:0%"></div></div>
+      </div>
+      <div id="cartItems"></div>
       <div class="cart-summary">Subtotal: <strong>₹<span id="cartTotal">0</span></strong></div>
 
       <div id="checkoutLoginGate" class="login-gate">
-        <p>Sign in or create a free ToyBox account to place your order and track live delivery inside My Orders.</p>
-        <button type="button" class="primary-btn" id="cartLoginBtn">Sign In / Create Account</button>
+        <p>Log in or create a free account to place your order and track delivery live inside My Orders.</p>
+        <button type="button" class="primary-btn" id="cartLoginBtn">Login / Sign Up to Checkout</button>
       </div>
 
       <form id="checkoutForm" class="checkout-form hidden">
-        <h3>Delivery Address</h3>
+        <h3 style="font-size:1.05rem;">Delivery Details</h3>
         <input type="text" id="customerName" placeholder="Full Name" required />
         <input type="tel" id="phone" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" required />
         <textarea id="address" rows="2" placeholder="House/Flat No, Street, Landmark & City" required></textarea>
@@ -900,18 +1026,29 @@ HTML_PAGE = r"""<!DOCTYPE html>
           <option value="COD">Cash on Delivery (COD)</option>
           <option value="UPI">UPI / Online Payment</option>
         </select>
-        <button type="submit" class="place-order-btn">Place Your Order</button>
+        <button type="submit" class="place-order-btn">Place Order Now</button>
       </form>
 
       <div id="orderMessage" class="order-message hidden"></div>
     </div>
   </div>
 
-  <!-- Product Detail Quick-View Modal -->
+  <!-- Wishlist Modal -->
+  <div id="wishModal" class="modal-overlay hidden">
+    <div class="modal-box wide">
+      <div class="drawer-header">
+        <h2>❤️ Saved Wishlist</h2>
+        <button id="closeWishBtn" class="icon-btn">&times;</button>
+      </div>
+      <div id="wishListBody" style="margin-top:0.8rem;"></div>
+    </div>
+  </div>
+
+  <!-- Quick-View Product Modal -->
   <div id="productModal" class="modal-overlay hidden">
     <div class="modal-box wide">
       <div class="drawer-header">
-        <h2 id="detailModalTitle">Product Details</h2>
+        <h2 id="detailModalTitle">Toy Details</h2>
         <button id="closeProductBtn" class="icon-btn">&times;</button>
       </div>
       <div id="detailModalBody"></div>
@@ -922,7 +1059,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div id="authModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="drawer-header">
-        <h2 id="authModalTitle">Sign In to ToyBox</h2>
+        <h2 id="authModalTitle">Welcome Back</h2>
         <button id="closeAuthBtn" class="icon-btn">&times;</button>
       </div>
       <div class="tabs">
@@ -942,7 +1079,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <input type="email" id="signupEmail" placeholder="Email Address" required />
         <input type="tel" id="signupPhone" placeholder="10-digit Mobile Number" pattern="[0-9]{10}" required />
         <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" minlength="6" required />
-        <button type="submit" class="primary-btn">Create Your ToyBox Account</button>
+        <button type="submit" class="primary-btn">Create Free Account</button>
       </form>
     </div>
   </div>
@@ -951,18 +1088,20 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div id="ordersModal" class="modal-overlay hidden">
     <div class="modal-box wide">
       <div class="drawer-header">
-        <h2>📦 Your Orders</h2>
+        <h2>📦 My Orders &amp; Tracking</h2>
         <button id="closeOrdersBtn" class="icon-btn">&times;</button>
       </div>
-      <div id="myOrdersList"><p>Loading your orders...</p></div>
+      <div id="myOrdersList" style="margin-top:0.8rem;"><p>Loading your orders...</p></div>
     </div>
   </div>
 
   <div id="toast" class="toast hidden"></div>
 
   <script>
+    let allProducts = [];
     let products = [];
     let cart = JSON.parse(localStorage.getItem("toybox_cart") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("toybox_wishlist") || "[]");
     let selectedAge = "all";
     let selectedCategory = "all";
     let selectedSort = "featured";
@@ -970,11 +1109,13 @@ HTML_PAGE = r"""<!DOCTYPE html>
     let toastTimer = null;
 
     const grid = document.getElementById("productGrid");
+    const heroShowcase = document.getElementById("heroShowcase");
     const resultsText = document.getElementById("resultsText");
     const cartOverlay = document.getElementById("cartOverlay");
     const cartItemsEl = document.getElementById("cartItems");
     const cartTotalEl = document.getElementById("cartTotal");
     const cartCountEl = document.getElementById("cartCount");
+    const wishCountEl = document.getElementById("wishCount");
     const orderMsgEl = document.getElementById("orderMessage");
 
     const authModal = document.getElementById("authModal");
@@ -990,6 +1131,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
     const productModal = document.getElementById("productModal");
     const detailModalBody = document.getElementById("detailModalBody");
     const detailModalTitle = document.getElementById("detailModalTitle");
+    const wishModal = document.getElementById("wishModal");
+    const wishListBody = document.getElementById("wishListBody");
     const toastEl = document.getElementById("toast");
 
     function escapeHtml(str) {
@@ -1005,7 +1148,23 @@ HTML_PAGE = r"""<!DOCTYPE html>
       toastEl.textContent = msg;
       toastEl.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2200);
+      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2300);
+    }
+
+    function startCountdown() {
+      const el = document.getElementById("dealTimer");
+      function tick() {
+        const now = new Date();
+        const end = new Date(now);
+        end.setHours(23, 59, 59, 999);
+        const diff = Math.max(0, Math.floor((end - now) / 1000));
+        const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        const s = String(diff % 60).padStart(2, "0");
+        el.textContent = `${h}h : ${m}m : ${s}s`;
+      }
+      tick();
+      setInterval(tick, 1000);
     }
 
     function getCategoryTheme(cat) {
@@ -1024,16 +1183,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
     function getRibbonClass(badge) {
       const b = (badge || "").toLowerCase();
       if (b.includes("deal")) return "ribbon-deal";
-      if (b.includes("choice")) return "ribbon-choice";
+      if (b.includes("pick") || b.includes("choice")) return "ribbon-choice";
       if (b.includes("new")) return "ribbon-new";
       return "ribbon-best";
-    }
-
-    function renderStars(rating) {
-      const r = Number(rating || 4.5);
-      const full = Math.floor(r);
-      const half = r - full >= 0.4 ? 1 : 0;
-      return "★".repeat(full) + (half ? "★" : "") + "☆".repeat(Math.max(0, 5 - full - half));
     }
 
     function getDiscountPct(price, mrp) {
@@ -1041,11 +1193,43 @@ HTML_PAGE = r"""<!DOCTYPE html>
       return Math.round(((mrp - price) / mrp) * 100);
     }
 
-    function renderProductMedia(p) {
-      if (p.image_url && (/^https?:\/\//i.test(p.image_url) || p.image_url.startsWith("/static/"))) {
-        return `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />`;
+    function hasValidImg(url) {
+      return Boolean(url && (/^https?:\/\//i.test(url) || url.startsWith("/static/")));
+    }
+
+    function renderProductMedia(p, compact = false) {
+      const artClass = compact ? "spot-emoji" : "p-emoji-art";
+      const fallback = compact
+        ? `<div class="${artClass}">${escapeHtml(p.emoji)}</div>`
+        : `<div class="p-pedestal"><div class="${artClass}">${escapeHtml(p.emoji)}</div><div class="p-shadow"></div></div>`;
+      if (hasValidImg(p.image_url)) {
+        const hiddenFallback = compact
+          ? `<div class="${artClass}" style="display:none;">${escapeHtml(p.emoji)}</div>`
+          : `<div class="p-pedestal" style="display:none;"><div class="${artClass}">${escapeHtml(p.emoji)}</div><div class="p-shadow"></div></div>`;
+        return `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />${hiddenFallback}`;
       }
-      return `<div class="p-emoji-art">${escapeHtml(p.emoji)}</div>`;
+      return fallback;
+    }
+
+    function renderHeroShowcase() {
+      const picks = allProducts.slice(0, 3);
+      if (!picks.length) return;
+      heroShowcase.innerHTML = picks.map((p, idx) => {
+        const disc = getDiscountPct(p.price, p.mrp);
+        return `
+          <div class="spot-card ${idx === 0 ? "featured" : ""}" onclick="openProductModal(${p.id})">
+            <div class="spot-media ${getCategoryTheme(p.category)}">
+              ${renderProductMedia(p, true)}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.28rem;">
+              <span class="spot-badge">${disc > 0 ? `${disc}% OFF` : escapeHtml(p.badge || "Featured")}</span>
+              <div class="spot-name">${escapeHtml(p.name)}</div>
+              <div style="font-size:0.74rem; color:#64748b;">★ ${Number(p.rating || 4.7).toFixed(1)} • Ages ${escapeHtml(p.age_group)}</div>
+              <div class="spot-price">₹${Number(p.price).toLocaleString("en-IN")} ${p.mrp > p.price ? `<s>₹${Number(p.mrp).toLocaleString("en-IN")}</s>` : ""}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderProgressBar(status) {
@@ -1092,10 +1276,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
           ${renderProgressBar(o.status)}
           ${renderCourierBlock(o)}
           <div class="my-order-meta">
-            Placed on: ${escapeHtml(o.created_at)} • Payment: <strong>${escapeHtml(o.payment_method)}</strong> • Total: <strong>₹${o.total_amount}</strong>
+            Placed on: ${escapeHtml(o.created_at)} • Payment: <strong>${escapeHtml(o.payment_method)}</strong> • Total: <strong>₹${Number(o.total_amount).toLocaleString("en-IN")}</strong>
           </div>
           <div class="my-order-items">
-            ${o.items.map(item => `<div>• ${escapeHtml(item.name)} × ${item.qty} — ₹${item.price * item.qty}</div>`).join("")}
+            ${o.items.map(item => `<div>• ${escapeHtml(item.name)} × ${item.qty} — ₹${Number(item.price * item.qty).toLocaleString("en-IN")}</div>`).join("")}
           </div>
           <div class="my-order-meta">
             <strong>Deliver to:</strong> ${escapeHtml(o.customer_name)} (${escapeHtml(o.phone)})<br />
@@ -1121,7 +1305,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       const checkoutForm = document.getElementById("checkoutForm");
 
       if (currentUser) {
-        navUserGreet.textContent = `Hi, ${currentUser.name.split(" ")[0]}`;
+        navUserGreet.textContent = `${currentUser.name.split(" ")[0]}'s Orders`;
         openAuthBtn.classList.add("hidden");
         openOrdersBtn.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
@@ -1151,13 +1335,13 @@ HTML_PAGE = r"""<!DOCTYPE html>
         loginTabBtn.classList.remove("active");
         signupForm.classList.remove("hidden");
         loginForm.classList.add("hidden");
-        authModalTitle.textContent = "Create ToyBox Account";
+        authModalTitle.textContent = "Create Account";
       } else {
         loginTabBtn.classList.add("active");
         signupTabBtn.classList.remove("active");
         loginForm.classList.remove("hidden");
         signupForm.classList.add("hidden");
-        authModalTitle.textContent = "Sign In to ToyBox";
+        authModalTitle.textContent = "Welcome Back";
       }
       authModal.classList.remove("hidden");
     }
@@ -1167,24 +1351,50 @@ HTML_PAGE = r"""<!DOCTYPE html>
       authErrorEl.classList.remove("hidden");
     }
 
+    function toggleWishlist(e, productId) {
+      e.stopPropagation();
+      if (wishlist.includes(productId)) {
+        wishlist = wishlist.filter(id => id !== productId);
+        showToast("Removed from Wishlist");
+      } else {
+        wishlist.push(productId);
+        showToast("Saved to Wishlist ❤️");
+      }
+      localStorage.setItem("toybox_wishlist", JSON.stringify(wishlist));
+      wishCountEl.textContent = wishlist.length;
+      renderProducts();
+    }
+
+    function openWishlist() {
+      const saved = allProducts.filter(p => wishlist.includes(p.id));
+      if (!saved.length) {
+        wishListBody.innerHTML = "<p style='color:#64748b; padding:1rem 0;'>No saved toys yet. Tap the ❤️ on any toy to save it for later!</p>";
+      } else {
+        wishListBody.innerHTML = saved.map(p => `
+          <div class="cart-item">
+            <div>
+              <strong>${escapeHtml(p.name)}</strong><br />
+              <small style="color:#64748b;">₹${Number(p.price).toLocaleString("en-IN")} • Ages ${escapeHtml(p.age_group)}</small>
+            </div>
+            <div style="display:flex; gap:0.4rem;">
+              <button class="btn-buy" style="padding:0.45rem 0.8rem;" onclick="addToCart(${p.id}, false); wishModal.classList.add('hidden');">Add to Cart</button>
+              <button class="btn-add" style="padding:0.45rem 0.7rem;" onclick="toggleWishlist(event, ${p.id}); openWishlist();">✕</button>
+            </div>
+          </div>
+        `).join("");
+      }
+      wishModal.classList.remove("hidden");
+    }
+
     function setCategory(cat) {
       selectedCategory = cat;
-      document.querySelectorAll(".sub-link").forEach(el => {
+      document.querySelectorAll(".cat-pill").forEach(el => {
         el.classList.toggle("active", el.dataset.cat === cat);
       });
-      document.querySelectorAll(".cat-card").forEach(el => {
-        el.classList.toggle("active", el.dataset.catCard === cat);
-      });
-      const sel = document.getElementById("searchCategory");
-      if ([...sel.options].some(o => o.value === cat)) {
-        sel.value = cat;
-      } else {
-        sel.value = "all";
-      }
       loadProducts();
     }
 
-    async function loadProducts() {
+    async function loadProducts(initial = false) {
       const search = document.getElementById("searchInput").value.trim();
       const params = new URLSearchParams({
         age: selectedAge,
@@ -1194,53 +1404,60 @@ HTML_PAGE = r"""<!DOCTYPE html>
       });
       const res = await fetch(`/api/products?${params.toString()}`);
       products = await res.json();
+      if (initial || !allProducts.length) {
+        allProducts = products.slice();
+        renderHeroShowcase();
+      }
       renderProducts();
     }
 
     function renderProducts() {
-      const catLabel = selectedCategory === "all"
-        ? "All Toys"
-        : (selectedCategory === "deals" ? "Today's Deals" : selectedCategory);
-      resultsText.innerHTML = `Showing <strong>${products.length}</strong> results in <strong>${escapeHtml(catLabel)}</strong>`;
+      resultsText.textContent = `${products.length} toy${products.length === 1 ? "" : "s"}`;
+      wishCountEl.textContent = wishlist.length;
 
       if (!products.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:2rem; border-radius:8px; text-align:center; color:#565959;">
-          No toys matched your filter. <button class="age-pill" style="margin-left:0.5rem;" onclick="resetFilters()">Show All Toys</button>
+        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:2.5rem; border-radius:18px; text-align:center; color:#64748b; border:1px solid #e2e8f0;">
+          No toys matched that filter.
+          <button class="cat-pill active" style="margin-left:0.6rem;" onclick="resetFilters()">Show All Toys</button>
         </div>`;
         return;
       }
 
       grid.innerHTML = products.map(p => {
         const disc = getDiscountPct(p.price, p.mrp);
-        const lowStock = p.stock > 0 && p.stock <= 5;
+        const savings = Math.max(0, (p.mrp || 0) - p.price);
+        const lowStock = p.stock > 0 && p.stock <= 8;
+        const wished = wishlist.includes(p.id);
+
         return `
           <article class="p-card">
-            ${p.badge ? `<span class="p-ribbon ${getRibbonClass(p.badge)}">${escapeHtml(p.badge)}</span>` : ""}
+            <div class="p-top-tags">
+              ${p.badge ? `<span class="p-ribbon ${getRibbonClass(p.badge)}">${escapeHtml(p.badge)}</span>` : `<span></span>`}
+              <button class="wish-btn" onclick="toggleWishlist(event, ${p.id})" title="Save to Wishlist">${wished ? "❤️" : "🤍"}</button>
+            </div>
             <div class="p-media ${getCategoryTheme(p.category)}" onclick="openProductModal(${p.id})">
-              ${renderProductMedia(p)}
+              ${renderProductMedia(p, false)}
               <span class="p-age-chip">Ages ${escapeHtml(p.age_group)}</span>
+              ${disc > 0 ? `<span class="p-disc-chip">-${disc}%</span>` : ""}
             </div>
             <div class="p-body">
-              <span class="p-cat-label">${escapeHtml(p.category)}</span>
+              <div class="p-meta-top">
+                <span class="p-cat-label">${escapeHtml(p.category)}</span>
+                <span class="p-rating-pill">★ ${Number(p.rating || 4.6).toFixed(1)} (${Number(p.reviews_count || 120).toLocaleString("en-IN")})</span>
+              </div>
               <h3 class="p-title" onclick="openProductModal(${p.id})">${escapeHtml(p.name)}</h3>
-              <div class="p-rating">
-                <span class="stars">${renderStars(p.rating)}</span>
-                <span class="rev-count">${Number(p.rating || 4.6).toFixed(1)} (${Number(p.reviews_count || 120).toLocaleString("en-IN")})</span>
-              </div>
+              <p class="p-desc">${escapeHtml(p.description)}</p>
               <div class="p-price-row">
-                ${disc > 0 ? `<span class="discount-pct">-${disc}%</span>` : ""}
-                <span class="price-main"><sup>₹</sup>${Number(p.price).toLocaleString("en-IN")}</span>
-                ${disc > 0 ? `<span class="mrp-text">M.R.P.: <s>₹${Number(p.mrp).toLocaleString("en-IN")}</s></span>` : ""}
+                <span class="price-main">₹${Number(p.price).toLocaleString("en-IN")}</span>
+                ${p.mrp > p.price ? `<span class="mrp-strike">₹${Number(p.mrp).toLocaleString("en-IN")}</span>` : ""}
+                ${savings > 0 ? `<span class="save-tag">Save ₹${savings.toLocaleString("en-IN")}</span>` : ""}
               </div>
-              <div class="assured-row">
-                <span class="assured-badge">✓ ToyBox Assured</span> • FREE Delivery
-              </div>
-              <div class="${p.stock === 0 || lowStock ? "stock-low" : "stock-ok"}">
-                ${p.stock === 0 ? "Currently unavailable" : (lowStock ? `Only ${p.stock} left in stock` : "In stock")}
+              <div class="stock-line ${p.stock === 0 || lowStock ? "stock-low" : "stock-ok"}">
+                ${p.stock === 0 ? "Out of stock" : (lowStock ? `🔥 Hurry! Only ${p.stock} left` : "✓ In stock • Free Delivery")}
               </div>
               <div class="p-actions">
-                <button class="btn-add-amz" onclick="addToCart(${p.id}, false)" ${p.stock === 0 ? "disabled" : ""}>Add to Cart</button>
-                <button class="btn-buy-amz" onclick="addToCart(${p.id}, true)" ${p.stock === 0 ? "disabled" : ""}>Buy Now</button>
+                <button class="btn-add" onclick="addToCart(${p.id}, false)" ${p.stock === 0 ? "disabled" : ""}>+ Add</button>
+                <button class="btn-buy" onclick="addToCart(${p.id}, true)" ${p.stock === 0 ? "disabled" : ""}>Buy Now</button>
               </div>
             </div>
           </article>
@@ -1253,41 +1470,38 @@ HTML_PAGE = r"""<!DOCTYPE html>
       selectedAge = "all";
       selectedSort = "featured";
       document.getElementById("sortSelect").value = "featured";
-      document.querySelectorAll(".age-pill").forEach(b => b.classList.toggle("active", b.dataset.age === "all"));
+      document.querySelectorAll(".age-card").forEach(c => c.classList.toggle("active", c.dataset.age === "all"));
       setCategory("all");
     }
 
     function openProductModal(productId) {
-      const p = products.find(item => item.id === productId);
+      const p = products.find(i => i.id === productId) || allProducts.find(i => i.id === productId);
       if (!p) return;
       const disc = getDiscountPct(p.price, p.mrp);
       detailModalTitle.textContent = p.category;
       detailModalBody.innerHTML = `
         <div class="detail-grid">
           <div class="detail-art ${getCategoryTheme(p.category)}">
-            ${renderProductMedia(p)}
+            ${renderProductMedia(p, false)}
           </div>
           <div class="detail-info">
-            <h2 style="font-size:1.25rem; line-height:1.3;">${escapeHtml(p.name)}</h2>
-            <div class="p-rating">
-              <span class="stars">${renderStars(p.rating)}</span>
-              <span class="rev-count">${Number(p.rating || 4.6).toFixed(1)} • ${Number(p.reviews_count || 120).toLocaleString("en-IN")} ratings</span>
-            </div>
+            <h2 style="font-size:1.3rem; line-height:1.25; color:var(--indigo);">${escapeHtml(p.name)}</h2>
+            <span class="p-rating-pill" style="width:fit-content;">★ ${Number(p.rating || 4.6).toFixed(1)} • ${Number(p.reviews_count || 120).toLocaleString("en-IN")} verified ratings</span>
             <div class="p-price-row">
-              ${disc > 0 ? `<span class="discount-pct" style="font-size:1.1rem;">-${disc}%</span>` : ""}
-              <span class="price-main" style="font-size:1.65rem;"><sup>₹</sup>${Number(p.price).toLocaleString("en-IN")}</span>
-              ${disc > 0 ? `<span class="mrp-text">M.R.P.: <s>₹${Number(p.mrp).toLocaleString("en-IN")}</s></span>` : ""}
+              <span class="price-main" style="font-size:1.7rem;">₹${Number(p.price).toLocaleString("en-IN")}</span>
+              ${p.mrp > p.price ? `<span class="mrp-strike">₹${Number(p.mrp).toLocaleString("en-IN")}</span>` : ""}
+              ${disc > 0 ? `<span class="save-tag">${disc}% OFF</span>` : ""}
             </div>
-            <p style="font-size:0.9rem; color:#334155; line-height:1.5;">${escapeHtml(p.description)}</p>
+            <p style="font-size:0.9rem; color:#334155; line-height:1.55;">${escapeHtml(p.description)}</p>
             <ul class="detail-bullets">
-              <li><strong>Recommended Age:</strong> ${escapeHtml(p.age_group)} years</li>
-              <li><strong>Safety:</strong> Non-toxic &amp; BIS-certified materials</li>
-              <li><strong>Delivery:</strong> FREE Pan-India shipping with live tracking in My Orders</li>
-              <li><strong>Availability:</strong> ${p.stock > 0 ? `${p.stock} units ready to ship` : "Out of stock"}</li>
+              <li><strong>Age Group:</strong> ${escapeHtml(p.age_group)} years</li>
+              <li><strong>Quality &amp; Safety:</strong> Non-toxic, BIS safety certified</li>
+              <li><strong>Shipping:</strong> Free Pan-India delivery + live tracking in My Orders</li>
+              <li><strong>Stock:</strong> ${p.stock > 0 ? `${p.stock} units ready to dispatch` : "Currently out of stock"}</li>
             </ul>
-            <div class="p-actions" style="padding-top:0.4rem;">
-              <button class="btn-add-amz" onclick="addToCart(${p.id}, false); productModal.classList.add('hidden');" ${p.stock === 0 ? "disabled" : ""}>Add to Cart</button>
-              <button class="btn-buy-amz" onclick="productModal.classList.add('hidden'); addToCart(${p.id}, true);" ${p.stock === 0 ? "disabled" : ""}>Buy Now</button>
+            <div class="p-actions" style="padding-top:0.5rem;">
+              <button class="btn-add" onclick="addToCart(${p.id}, false); productModal.classList.add('hidden');" ${p.stock === 0 ? "disabled" : ""}>Add to Cart</button>
+              <button class="btn-buy" onclick="productModal.classList.add('hidden'); addToCart(${p.id}, true);" ${p.stock === 0 ? "disabled" : ""}>Buy Now</button>
             </div>
           </div>
         </div>
@@ -1301,7 +1515,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
 
     function addToCart(productId, openCheckout = false) {
-      const product = products.find(p => p.id === productId);
+      const product = products.find(p => p.id === productId) || allProducts.find(p => p.id === productId);
       if (!product || product.stock === 0) return;
       const existing = cart.find(item => item.id === productId);
       if (existing) {
@@ -1314,7 +1528,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         orderMsgEl.classList.add("hidden");
         cartOverlay.classList.remove("hidden");
       } else {
-        showToast(`Added "${product.name}" to Cart`);
+        showToast(`Added "${product.name}" to Cart 🛒`);
       }
     }
 
@@ -1332,15 +1546,22 @@ HTML_PAGE = r"""<!DOCTYPE html>
       cartCountEl.textContent = totalCount;
       cartTotalEl.textContent = totalPrice.toLocaleString("en-IN");
 
+      const goal = 999;
+      const pct = Math.min(100, Math.round((totalPrice / goal) * 100));
+      document.getElementById("giftBarFill").style.width = `${pct}%`;
+      document.getElementById("giftMeterText").textContent = totalPrice >= goal
+        ? "🎉 You unlocked FREE Gift Wrapping + Free Express Delivery!"
+        : `Add ₹${(goal - totalPrice).toLocaleString("en-IN")} more to unlock FREE Gift Wrapping!`;
+
       if (!cart.length) {
-        cartItemsEl.innerHTML = "<p style='color:#565959;'>Your ToyBox cart is empty.</p>";
+        cartItemsEl.innerHTML = "<p style='color:#64748b; padding:0.5rem 0;'>Your cart is empty—add a toy to get started!</p>";
         return;
       }
       cartItemsEl.innerHTML = cart.map(item => `
         <div class="cart-item">
           <div>
-            <strong style="font-size:0.92rem;">${escapeHtml(item.name)}</strong><br />
-            <small style="color:#565959;">₹${Number(item.price).toLocaleString("en-IN")} × ${item.qty}</small>
+            <strong style="font-size:0.9rem;">${escapeHtml(item.name)}</strong><br />
+            <small style="color:#64748b;">₹${Number(item.price).toLocaleString("en-IN")} × ${item.qty}</small>
           </div>
           <div class="qty-controls">
             <button onclick="changeQty(${item.id}, -1)">-</button>
@@ -1374,40 +1595,36 @@ HTML_PAGE = r"""<!DOCTYPE html>
 
     // Event bindings
     document.getElementById("brandHomeBtn").addEventListener("click", resetFilters);
+    document.getElementById("heroShopBtn").addEventListener("click", () => {
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
+    });
     document.getElementById("heroDealsBtn").addEventListener("click", () => {
       setCategory("deals");
-      document.querySelector(".toolbar").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
     });
 
-    document.querySelectorAll(".sub-link").forEach(btn => {
-      btn.addEventListener("click", () => setCategory(btn.dataset.cat));
-    });
-    document.querySelectorAll(".cat-card").forEach(card => {
+    document.querySelectorAll(".age-card").forEach(card => {
       card.addEventListener("click", () => {
-        setCategory(card.dataset.catCard);
-        document.querySelector(".toolbar").scrollIntoView({ behavior: "smooth" });
+        document.querySelectorAll(".age-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        selectedAge = card.dataset.age;
+        loadProducts();
       });
+    });
+
+    document.querySelectorAll(".cat-pill").forEach(btn => {
+      btn.addEventListener("click", () => setCategory(btn.dataset.cat));
     });
 
     document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      selectedCategory = document.getElementById("searchCategory").value;
-      setCategory(selectedCategory);
+      loadProducts();
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth" });
     });
-    document.getElementById("searchCategory").addEventListener("change", (e) => setCategory(e.target.value));
-    document.getElementById("searchInput").addEventListener("input", loadProducts);
+    document.getElementById("searchInput").addEventListener("input", () => loadProducts());
     document.getElementById("sortSelect").addEventListener("change", (e) => {
       selectedSort = e.target.value;
       loadProducts();
-    });
-
-    document.querySelectorAll(".age-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".age-pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedAge = btn.dataset.age;
-        loadProducts();
-      });
     });
 
     document.getElementById("openCartBtn").addEventListener("click", () => {
@@ -1415,6 +1632,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
       cartOverlay.classList.remove("hidden");
     });
     document.getElementById("closeCartBtn").addEventListener("click", () => cartOverlay.classList.add("hidden"));
+    document.getElementById("openWishBtn").addEventListener("click", openWishlist);
+    document.getElementById("closeWishBtn").addEventListener("click", () => wishModal.classList.add("hidden"));
     document.getElementById("closeProductBtn").addEventListener("click", () => productModal.classList.add("hidden"));
 
     document.getElementById("openAuthBtn").addEventListener("click", () => openAuthModal("login"));
@@ -1474,7 +1693,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       signupForm.reset();
       authModal.classList.add("hidden");
       updateAuthUI();
-      showToast("Account created!");
+      showToast("Account created! 🎉");
     });
 
     document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
@@ -1515,7 +1734,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
         : "Track your live order status anytime inside My Orders.";
 
       orderMsgEl.innerHTML = `
-        <div>Order Confirmed! ID: ${escapeHtml(result.order_code)} | Total: ₹${Number(result.total_amount).toLocaleString("en-IN")}</div>
+        <div>🎉 Order Confirmed! ID: ${escapeHtml(result.order_code)} | Total: ₹${Number(result.total_amount).toLocaleString("en-IN")}</div>
         <div class="sms-note">${smsText}</div>
         <button type="button" class="view-orders-btn" id="viewJustPlacedBtn">Track in My Orders</button>
       `;
@@ -1526,8 +1745,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
       });
     });
 
+    startCountdown();
     checkAuth();
-    loadProducts();
+    loadProducts(true);
     renderCart();
   </script>
 </body>
@@ -1541,13 +1761,13 @@ ADMIN_LOGIN_HTML = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ToyBox Admin Login</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #131921; color: #f8fafc; display: grid; place-items: center; min-height: 100vh; margin: 0; }
-    .box { background: #232f3e; padding: 2rem; border-radius: 12px; width: 90%; max-width: 360px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+    body { font-family: system-ui, sans-serif; background: #1e1b4b; color: #f8fafc; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .box { background: #312e81; padding: 2rem; border-radius: 16px; width: 90%; max-width: 360px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); }
     h1 { font-size: 1.4rem; margin-bottom: 1rem; }
-    input { width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; margin-bottom: 1rem; box-sizing: border-box; }
-    button { width: 100%; padding: 0.75rem; border: none; border-radius: 8px; background: #febd69; color: #111; font-weight: 800; cursor: pointer; }
-    .err { color: #f87171; margin-bottom: 0.8rem; font-size: 0.9rem; }
-    a { color: #cbd5e1; display: block; text-align: center; margin-top: 1rem; font-size: 0.85rem; text-decoration: none; }
+    input { width: 100%; padding: 0.75rem; border-radius: 10px; border: 1px solid #6366f1; background: #1e1b4b; color: #fff; margin-bottom: 1rem; box-sizing: border-box; }
+    button { width: 100%; padding: 0.78rem; border: none; border-radius: 10px; background: #ff5a1f; color: #fff; font-weight: 800; cursor: pointer; }
+    .err { color: #fca5a5; margin-bottom: 0.8rem; font-size: 0.9rem; }
+    a { color: #c7d2fe; display: block; text-align: center; margin-top: 1rem; font-size: 0.85rem; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -1577,25 +1797,28 @@ ADMIN_DASHBOARD_HTML = """<!DOCTYPE html>
     .pill { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
     .pill-ok { background: #dcfce7; color: #166534; }
     .pill-warn { background: #fef3c7; color: #92400e; }
-    .btn { background: #131921; color: #fff; padding: 0.55rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
+    .btn { background: #1e1b4b; color: #fff; padding: 0.55rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
     .btn-red { background: #dc2626; }
     .notice { background: #e0f2fe; color: #075985; padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1rem; font-weight: 600; font-size: 0.92rem; }
-    .panel { background: #fff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.6rem; margin-top: 0.75rem; }
-    .grid-form input, .grid-form select { padding: 0.52rem 0.68rem; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.88rem; }
+    .panel { background: #fff; border-radius: 12px; padding: 1.15rem 1.25rem; margin-bottom: 1.2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0.6rem; margin-top: 0.75rem; }
+    .grid-form input, .grid-form select { padding: 0.52rem 0.68rem; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.86rem; }
+    .prod-row { display: grid; grid-template-columns: 1.4fr 0.6fr 0.6fr 0.5fr 1.6fr auto; gap: 0.5rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid #f1f5f9; }
+    .prod-row input { padding: 0.42rem 0.55rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; width: 100%; box-sizing: border-box; }
     .order-card { background: #fff; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
     .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
     .items { background: #f8fafc; padding: 0.7rem; border-radius: 8px; margin: 0.6rem 0; font-size: 0.92rem; }
     .admin-update-form { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #e2e8f0; }
     .admin-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
-    .save-btn { background: #16a34a; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .save-btn { background: #16a34a; color: #fff; border: none; padding: 0.48rem 0.95rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
     details summary { cursor: pointer; font-weight: 700; font-size: 1rem; }
+    @media (max-width: 820px) { .prod-row { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
   <div class="top">
     <div>
-      <h1 style="margin:0;">📦 ToyBox Admin — {{ orders|length }} Orders • {{ product_count }} Toys</h1>
+      <h1 style="margin:0;">📦 ToyBox Admin — {{ orders|length }} Orders • {{ products|length }} Toys</h1>
       <div class="pills">
         <span class="pill {{ 'pill-ok' if is_pg else 'pill-warn' }}">
           {{ '● DB: PostgreSQL (Permanent)' if is_pg else '● DB: SQLite (Temporary)' }}
@@ -1637,12 +1860,30 @@ ADMIN_DASHBOARD_HTML = """<!DOCTYPE html>
         <input type="number" name="price" placeholder="Selling Price (₹)" min="1" required />
         <input type="number" name="mrp" placeholder="M.R.P. (₹)" min="1" required />
         <input type="number" name="stock" placeholder="Stock Qty" min="0" value="15" required />
-        <input type="text" name="emoji" placeholder="Icon Emoji (e.g. 🏎️)" value="🎁" required />
-        <input type="text" name="badge" placeholder="Badge (e.g. Best Seller, New Arrival)" />
+        <input type="text" name="emoji" placeholder="Fallback Emoji (e.g. 🏎️)" value="🎁" required />
+        <input type="text" name="badge" placeholder="Badge (Best Seller, Flash Deal)" />
         <input type="text" name="image_url" placeholder="Image URL or /static/images/photo.png" />
         <input type="text" name="description" placeholder="Short description" required style="grid-column: 1 / -1;" />
         <button type="submit" class="save-btn" style="width:fit-content;">Add Toy to Catalog</button>
       </form>
+    </details>
+  </div>
+
+  <div class="panel">
+    <details>
+      <summary>🖼️ Manage Existing Toys (Update Photos, Prices &amp; Stock)</summary>
+      <div style="margin-top:0.8rem;">
+        {% for p in products %}
+          <form method="POST" action="/admin/products/update/{{ p.id }}" class="prod-row">
+            <strong style="font-size:0.88rem;">{{ p.name }}</strong>
+            <input type="number" name="price" value="{{ p.price }}" min="1" title="Price" />
+            <input type="number" name="mrp" value="{{ p.mrp or p.price }}" min="1" title="MRP" />
+            <input type="number" name="stock" value="{{ p.stock }}" min="0" title="Stock" />
+            <input type="text" name="image_url" value="{{ p.image_url or '' }}" placeholder="/static/images/photo.png or https://..." />
+            <button type="submit" class="save-btn">Save</button>
+          </form>
+        {% endfor %}
+      </div>
     </details>
   </div>
 
@@ -1963,7 +2204,7 @@ def admin_panel():
 
     with get_db() as db:
         rows = db.fetchall("SELECT * FROM orders ORDER BY id DESC")
-        product_count = db.fetchone("SELECT COUNT(*) AS cnt FROM products")["cnt"]
+        products = db.fetchall("SELECT * FROM products ORDER BY id ASC")
 
     for order in rows:
         order["items"] = json.loads(order["items_json"])
@@ -1971,7 +2212,7 @@ def admin_panel():
     return render_template_string(
         ADMIN_DASHBOARD_HTML,
         orders=rows,
-        product_count=product_count,
+        products=products,
         is_pg=USE_POSTGRES,
         sms_ready=bool(TEXTBEE_API_KEY),
         msg=request.args.get("msg"),
@@ -2019,6 +2260,28 @@ def admin_add_product():
         """, (name, category, age_group, price, mrp, stock, emoji, description, 4.7, 15, badge, image_url)).close()
 
     return redirect(url_for("admin_panel", msg=f"Added '{name}' to your store!"))
+
+
+@app.route("/admin/products/update/<int:product_id>", methods=["POST"])
+def admin_update_product(product_id):
+    if not session.get("is_admin"):
+        return redirect(url_for("admin_panel"))
+
+    image_url = sanitize_url(request.form.get("image_url", ""), allow_static=True)
+    try:
+        price = max(1, int(request.form.get("price", 0)))
+        mrp = max(price, int(request.form.get("mrp", price)))
+        stock = max(0, int(request.form.get("stock", 0)))
+    except ValueError:
+        return redirect(url_for("admin_panel", msg="Invalid price or stock value."))
+
+    with get_db() as db:
+        db.execute(
+            "UPDATE products SET price = ?, mrp = ?, stock = ?, image_url = ? WHERE id = ?",
+            (price, mrp, stock, image_url, product_id),
+        ).close()
+
+    return redirect(url_for("admin_panel", msg="Product updated!"))
 
 
 @app.route("/admin/test-sms", methods=["POST"])
